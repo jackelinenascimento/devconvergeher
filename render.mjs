@@ -6,6 +6,20 @@ function render(){
 
   const people = {...speakers,...mentors};
   const first = activities[0], last = activities.at(-1);
+  const featuredSupporters = ['anhembi','humasynk','hostgator'];
+  const lastSupporters = ['comtech'];
+  const featuredCommunities = ['codigo','leitura','mulheres','wohackers','connect','tlc'];
+  const orderedCommunities = [
+    ...featuredCommunities,
+    ...communities.filter(id => !featuredCommunities.includes(id))
+      .sort((a,b) => organizations[a].name.localeCompare(organizations[b].name, 'pt-BR'))
+  ];
+  const orderedSupporters = [
+    ...featuredSupporters,
+    ...supporters.filter(id => !featuredSupporters.includes(id) && !lastSupporters.includes(id))
+      .sort((a,b) => organizations[a].name.localeCompare(organizations[b].name, 'pt-BR')),
+    ...lastSupporters
+  ];
   const formatTime = time => time.replace(/^0/, '').replace(/:00$/, 'h').replace(/:(\d{2})$/, 'h$1');
   const localDate = new Date(event.date + 'T12:00:00-03:00');
   const date = localDate.toLocaleDateString('pt-BR',{timeZone:event.zone,day:'numeric',month:'long',year:'numeric'});
@@ -89,8 +103,8 @@ function render(){
 <section id="pessoas" class="tint"><div class="wrap section"><h2>Palestrantes e mentoras</h2>
 ${directory()}</div></section>
 <dialog id="person-dialog" aria-labelledby="person-title"><form method="dialog"><button autofocus>Fechar</button></form><h2 id="person-title"></h2><div id="person-content"></div></dialog>
-<section id="comunidades" class="wrap section"><h2>Comunidades parceiras</h2>${partners(communities)}</section>
-<section class="wrap section compact"><h2>Apoiadores</h2>${partners(supporters)}</section>
+<section id="comunidades" class="wrap section"><h2>Comunidades parceiras</h2>${partners(orderedCommunities)}</section>
+<section class="wrap section compact"><h2>Apoiadores</h2>${partners(orderedSupporters)}</section>
 <section id="informacoes" class="tint"><div class="section wrap"><h2>Informações gerais</h2><dl>
 <dt>Data e credenciamento</dt><dd>${date}. O credenciamento começa às ${formatTime(first.start)}.</dd>
 <dt>Como chegar</dt><dd>${event.venue}<br>${address} · <a href="${escape(map)}">Abrir no mapa</a></dd>
