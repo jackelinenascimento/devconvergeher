@@ -6,6 +6,7 @@ function render(){
 
   const people = {...speakers,...mentors};
   const first = activities[0], last = activities.at(-1);
+  const formatTime = time => time.replace(/^0/, '').replace(/:00$/, 'h').replace(/:(\d{2})$/, 'h$1');
   const localDate = new Date(event.date + 'T12:00:00-03:00');
   const date = localDate.toLocaleDateString('pt-BR',{timeZone:event.zone,day:'numeric',month:'long',year:'numeric'});
   const address = `${event.street} · ${event.district}, ${event.city}`;
@@ -95,10 +96,9 @@ ${directory()}</div></section>
 <section id="comunidades" class="wrap section"><h2>Comunidades parceiras</h2>${partners(communities)}</section>
 <section class="wrap section compact"><h2>Apoiadores</h2>${partners(supporters)}</section>
 <section id="informacoes" class="tint"><div class="section wrap"><h2>Informações gerais</h2><dl>
-<dt>Data e credenciamento</dt><dd>${date}. Credenciamento das ${first.start} às ${first.end}.</dd>
+<dt>Data e credenciamento</dt><dd>${date}. O credenciamento começa às ${formatTime(first.start)}.</dd>
 <dt>Como chegar</dt><dd>${event.venue}<br>${address} · <a href="${escape(map)}">Abrir no mapa</a></dd>
 <dt>Alimentação</dt><dd>O evento oferece o café de boas-vindas e o café da tarde. O almoço é por conta de cada participante.</dd>
-<dt>Área de exposição</dt><dd>A cafeteria e as comunidades ficam no Espaço de Exposição.</dd>
 <dt>Inscrições</dt><dd>Evento gratuito, com vagas limitadas e inscrição sujeita à aprovação. <a href="${event.registration}">Solicitar inscrição no Luma</a></dd></dl></div></section></main>
 <footer><div class="wrap bar"><strong>${event.name}</strong><div class="actions"><a href="${event.registration}">Inscrições no Luma</a><a href="${event.linkedin}">LinkedIn do DevConverge</a></div></div></footer>
 </body></html>\n`;

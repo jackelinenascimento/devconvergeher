@@ -125,7 +125,7 @@ function session(start, end, room, types, title, personId, note) {
   return {id: (room || 'geral') + '-' + start.replace(':',''), start, end, room, types: types.split('/'), title, personId, note};
 }
 export const activities = [
-  session('09:00','09:30','biblioteca','Recepção/Intervalo','Credenciamento e café de boas-vindas',null,'O café é por nossa conta!'),
+  session('09:00','09:30','biblioteca','Recepção/Intervalo','Credenciamento e café de boas-vindas'),
   session('09:30','10:00','biblioteca','Abertura/Ideathon','Abertura e instruções para a dinâmica do Ideathon'),
   session('10:00','10:50','biblioteca','Palestra',null,'alaydes'),
   session('10:00','10:50','palestras','Palestra',null,'nikolly'),
@@ -134,14 +134,14 @@ export const activities = [
   session('11:00','11:50','biblioteca','Palestra',null,'damiana'),
   session('11:00','11:50','palestras','Palestra',null,'dalva'),
   session('11:00','11:50','mentorias','Mentoria',null,'bruna'),
-  session('12:00','13:00',null,'Intervalo','Almoço',null,'Almoço por sua conta. Bom apetite!'),
+  session('12:00','13:00',null,'Intervalo','Almoço'),
   session('13:00','13:50','biblioteca','Palestra',null,'daniele'),
   session('13:00','13:50','palestras','Palestra',null,'matheus'),
   session('13:00','13:50','mentorias','Mentoria',null,'rosana'),
   session('14:00','14:50','biblioteca','Palestra',null,'nakyta'),
   session('14:00','14:50','palestras','Palestra',null,'monica'),
   session('14:00','14:50','mentorias','Mentoria/Ideathon','Mentoria do Ideathon · WoHackers','yuki'),
-  session('14:50','15:10','biblioteca','Intervalo','Pausa para o café',null,'O cafezinho também é por nossa conta!'),
+  session('14:50','15:10','biblioteca','Intervalo','Pausa para o café'),
   session('15:10','16:00','biblioteca','Palestra',null,'laura'),
   session('15:10','16:00','palestras','Palestra',null,'vivian'),
   session('15:10','16:00','mentorias','Mentoria',null,'fernanda'),
