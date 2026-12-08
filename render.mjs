@@ -54,6 +54,16 @@ function render(){
       </article>`;
   }
 
+  function schedule() {
+    const starts = [...new Set(activities.map(a => a.start))];
+    return starts.map(start => {
+      const sessions = activities.filter(a => a.start === start).map(card);
+      const continuing = activities.filter(a => a.start < start && start < a.end);
+      const notes = continuing.map(a => `<p class="continuation">${escape(rooms[a.room] || 'Evento')} · <a href="#${a.id}">${escape(sessionTitle(a))}</a> segue até as ${formatTime(a.end)}.</p>`);
+      return `<section class="slot"><h3>${start}</h3><div>${notes.join('')}<div class="sessions">${sessions.join('\n')}</div></div></section>`;
+    }).join('\n');
+  }
+
   function profile(id, p, details) {
     return `
       <details class="profile" id="perfil-${id}"><summary data-person="${id}" aria-label="Abrir detalhes de ${escape(p.name)}">
@@ -109,7 +119,7 @@ function render(){
 <form id="controls" hidden><fieldset class="view-switch" aria-label="Visualização">
 <label><input type="radio" name="view" value="time" checked><span>Por horário</span></label><label><input type="radio" name="view" value="room"><span>Por ambiente</span></label>
 </fieldset></form>
-<div id="slots">${[...new Set(activities.map(a=>a.start))].map(start=>`<section class="slot"><h3>${start}</h3><div class="sessions">${activities.filter(a=>a.start===start).map(card).join('\n')}</div></section>`).join('\n')}</div></section>
+<div id="slots">${schedule()}</div></section>
 <section id="pessoas" class="tint"><div class="wrap section"><h2>Palestrantes e mentores</h2>
 ${directory()}</div></section>
 <section id="organizadoras" class="wrap section"><h2>Organizadoras</h2><div class="profiles">${organizerDirectory()}</div></section>

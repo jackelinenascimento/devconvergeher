@@ -23,7 +23,9 @@ document.addEventListener('keydown', event => {
 const agenda = document.querySelector('#programacao');
 const controls = document.querySelector('#controls');
 const slots = document.querySelector('#slots');
-const cards = [...slots.querySelectorAll('.activity')];
+const timeSlots = [...slots.children];
+const cards = [...slots.querySelectorAll('.activity[data-start]')];
+const timeParents = cards.map(card => card.parentElement);
 const clock = new Intl.DateTimeFormat('en-GB', {
   timeZone: agenda.dataset.zone, year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
@@ -65,12 +67,15 @@ function makeGroup(label) {
 }
 
 function showSchedule() {
+  if (controls.elements.view.value === 'time') {
+    cards.forEach((card, index) => timeParents[index].append(card));
+    slots.replaceChildren(...timeSlots);
+    return;
+  }
   slots.replaceChildren();
   const groups = new Map();
-  const byRoom = controls.elements.view.value === 'room';
   for (const card of cards) {
-    const data = card.dataset;
-    const label = byRoom ? data.roomName : data.start;
+    const label = card.dataset.roomName;
     if (!groups.has(label)) groups.set(label, makeGroup(label));
     groups.get(label).append(card);
   }

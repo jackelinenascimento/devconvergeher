@@ -92,6 +92,7 @@ button { font: inherit; min-height: 44px; border: 1px solid #a6969b; border-radi
 button { cursor: pointer; }
 #status { color: var(--muted); margin-block: .75rem; }
 .slot { border-top: 1px solid var(--line); padding-block: 1rem; }
+.continuation { margin: 0 0 .8rem; color: var(--muted); font-size: .9rem; }
 .slot > h3 { font-size: 1.25rem; margin: 0 0 .75rem; font-variant-numeric: tabular-nums; }
 .sessions, .profiles { display: grid; gap: .8rem; }
 .activity { background: white; border: 1px solid var(--line); border-radius: .5rem; overflow-wrap: anywhere; scroll-margin: 1rem; }
