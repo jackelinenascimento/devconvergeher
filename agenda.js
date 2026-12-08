@@ -24,7 +24,6 @@ const agenda = document.querySelector('#programacao');
 const controls = document.querySelector('#controls');
 const slots = document.querySelector('#slots');
 const cards = [...slots.querySelectorAll('.activity')];
-const statusLine = document.querySelector('#status');
 const clock = new Intl.DateTimeFormat('en-GB', {
   timeZone: agenda.dataset.zone, year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
@@ -69,16 +68,12 @@ function showSchedule() {
   slots.replaceChildren();
   const groups = new Map();
   const byRoom = controls.elements.view.value === 'room';
-  let count = 0;
   for (const card of cards) {
     const data = card.dataset;
     const label = byRoom ? data.roomName : data.start;
     if (!groups.has(label)) groups.set(label, makeGroup(label));
     groups.get(label).append(card);
-    count++;
   }
-  statusLine.textContent = count === 0 ? 'Nenhuma atividade encontrada.'
-    : count === 1 ? '1 atividade' : count + ' atividades';
 }
 
 const dialog = document.querySelector('#person-dialog');

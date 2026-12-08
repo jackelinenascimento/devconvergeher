@@ -85,7 +85,6 @@ function render(){
 <form id="controls" hidden><fieldset class="view-switch" aria-label="Visualização">
 <label><input type="radio" name="view" value="time" checked><span>Por horário</span></label><label><input type="radio" name="view" value="room"><span>Por ambiente</span></label>
 </fieldset></form>
-<p id="status" role="status" aria-live="polite"></p>
 <div id="slots">${[...new Set(activities.map(a=>a.start))].map(start=>`<section class="slot"><h3>${start}</h3><div class="sessions">${activities.filter(a=>a.start===start).map(card).join('\n')}</div></section>`).join('\n')}</div></section>
 <section id="pessoas" class="tint"><div class="wrap section"><h2>Palestrantes e mentoras</h2>
 ${directory()}</div></section>
