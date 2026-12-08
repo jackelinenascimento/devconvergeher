@@ -29,6 +29,8 @@ a:hover { color: #70192d; text-decoration-thickness: 2px; }
 .bar { padding-block: .8rem; justify-content: space-between; }
 .brand { font-size: 1.25rem; font-weight: 800; color: var(--ink); letter-spacing: -.045em; text-decoration: none; }
 .brand b { color: var(--wine); }
+.menu-toggle { display: none; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 0; border-radius: .35rem; padding: .5rem; color: inherit; background: transparent; }
+.menu-toggle svg { display: block; width: 1.5rem; height: 1.5rem; }
 nav a, .actions a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; }
 nav a { font-size: .94rem; color: inherit; }
 header nav a {
@@ -160,8 +162,15 @@ footer .bar { padding-block: 1.5rem; }
 }
 @media (max-width: 22rem) {
   header .wrap { width: calc(100% - 1rem); }
+  header .bar { column-gap: .25rem; }
   header nav { column-gap: .5rem; }
   .hero .wrap { width: calc(100% - 1.5rem); }
+}
+@media (max-width: 55rem) {
+  html.js .menu-toggle { display: inline-flex; }
+  html.js .menu-toggle[aria-expanded="false"] + nav { display: none; }
+  html.js .menu-toggle[aria-expanded="true"] + nav { display: flex; width: 100%; flex-direction: column; align-items: stretch; gap: .25rem; }
+  html.js .menu-toggle[aria-expanded="true"] + nav a { justify-content: flex-start; }
 }
 .partners a { display: grid; justify-items: center; align-content: center; gap: .35rem; min-height: 44px; color: var(--ink); text-decoration: none; }
 .partners a:hover span { color: var(--wine); text-decoration: underline; text-underline-offset: .2em; }
