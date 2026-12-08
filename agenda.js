@@ -83,14 +83,17 @@ function showSchedule() {
 
 const dialog = document.querySelector('#person-dialog');
 if (typeof dialog.showModal === 'function') {
-  document.querySelectorAll('summary[data-person]').forEach(trigger => {
+  document.querySelectorAll('summary[data-person], summary[data-workshop]').forEach(trigger => {
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.addEventListener('click', event => {
       event.preventDefault();
-      const profile = document.getElementById('perfil-' + trigger.dataset.person);
-      document.querySelector('#person-title').textContent = profile.querySelector('img').alt;
+      const person = trigger.dataset.person;
+      const source = person ? document.getElementById('perfil-' + person) : trigger.closest('.activity');
+      document.querySelector('#person-title').textContent = person
+        ? source.querySelector('img').alt
+        : source.querySelector('h4').textContent;
       const content = document.querySelector('#person-content');
-      content.replaceChildren(profile.querySelector('.detail-body').cloneNode(true));
+      content.replaceChildren(source.querySelector('.detail-body').cloneNode(true));
       dialog.showModal();
       dialog.scrollTop = 0;
     });

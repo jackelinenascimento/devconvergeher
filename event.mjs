@@ -138,7 +138,14 @@ export const activities = [
   session('10:00','10:50','biblioteca','Palestra',null,'alaydes'),
   session('10:00','10:50','palestras','Palestra',null,'nikolly'),
   session('10:00','10:50','mentorias','Mentoria',null,'lia'),
-  {...session('10:00','12:00','laboratorio','Workshop','Workshop Connect Byte'), organization:'connect', capacity:20},
+  {
+    ...session('10:00','12:00','laboratorio','Workshop','Acenda seu Natal: um workshop de eletrônica e soldagem'),
+    organization:'connect', capacity:20,
+    description: [
+      'Nesse workshop prático de duas horas, você terá contato com conceitos básicos de eletrônica e soldagem supervisionada, utilizando componentes simples, como LED, resistor, fios e bateria.',
+      'Não é necessário ter experiência prévia em eletrônica. A proposta é aprender fazendo!'
+    ]
+  },
   session('11:00','11:50','biblioteca','Palestra',null,'damiana'),
   session('11:00','11:50','palestras','Palestra',null,'dalva'),
   session('11:00','11:50','mentorias','Mentoria',null,'bruna'),

@@ -50,7 +50,7 @@ function render(){
         <h4>${escape(sessionTitle(a))}</h4>
         ${p ? `<details class="session-details"><summary data-person="${a.personId}"><img src="${p.photo}" width="40" height="40" loading="lazy" alt="">${escape(p.name)}</summary>${participantDetails(a.personId)}</details>` : ''}
         ${a.note ? `<p>${escape(a.note)}</p>` : ''}
-        ${org ? `<details><summary>Detalhes do workshop</summary><p>${a.capacity} participantes.</p><a href="${org.url}">Site da ${org.name}</a></details>` : ''}
+        ${org ? `<details class="session-details"><summary data-workshop aria-label="Abrir detalhes do workshop da ${escape(org.name)}"><img src="assets/logos/${org.logo}" width="40" height="40" loading="lazy" alt="">${escape(org.name)}</summary><div class="detail-body"><p>${formatTime(a.start)} às ${formatTime(a.end)} · ${escape(rooms[a.room])}</p>${(a.description || []).map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}<p>${a.capacity} participantes.</p><a href="${org.url}">Site da ${escape(org.name)}</a></div></details>` : ''}
       </article>`;
   }
 
