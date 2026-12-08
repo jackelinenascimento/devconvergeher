@@ -46,22 +46,23 @@ export const organizations = {
   wohackers: {name:'WoHackers', logo:'wohackers.png', url:'https://www.linkedin.com/company/wohackers/'},
   estatidados: {name:'Estatidados', url:'https://estatidados.com.br/'},
   estatistica: {name:'Comunidade de Estatística do Professor Thiago Marques'},
-  casadocodigo: {name:'Casa do Código', url:'https://www.casadocodigo.com.br/'},
+  casadocodigo: {name:'Casa do Código', logo:'casa-do-codigo.svg', url:'https://www.casadocodigo.com.br/'},
   ibm: {name:'IBM', logo:'ibm.svg', url:'https://www.ibm.com/br-pt'},
-  linuxtips: {name:'LinuxTips', url:'https://linuxtips.io/'},
-  lovable: {name:'Lovable', url:'https://lovable.dev/pt-br/home'},
-  dasa: {name:'Dasa', url:'https://dasa.com.br/'},
+  linuxtips: {name:'LinuxTips', logo:'linuxtips.png', dark:true, url:'https://linuxtips.io/'},
+  lovable: {name:'Lovable', logo:'lovable.svg', url:'https://lovable.dev/pt-br/home'},
+  dasa: {name:'Dasa', logo:'dasa.png', url:'https://dasa.com.br/'},
   anhembi: {name:'Universidade Anhembi Morumbi', logo:'anhembi-morumbi.svg', url:'https://landing.anhembi.br/'},
   humasynk: {name:'HumaSynk', logo:'humasynk.png', dark:true, url:'https://www.humasynk.com/'},
-  oracle: {name:'Oracle', logo:'logo-oracle.svg', url:'https://www.oracle.com/br/'}, tlc: {name:'Tech Leads Club', url:'https://www.techleads.club/'},
-  estilo: {name:'Estilo de TI', logo:'estilo-de-ti.svg', url:'https://estilodeti.com.br/'}, velocity: {name:'Velocity', url:'https://studiovelocity.com.br/'},
-  gupy: {name:'Gupy', url:'https://www.gupy.io/'}, hostgator: {name:'HostGator', logo:'hostgator.png', url:'https://www.hostgator.com.br/'},
-  comtech: {name:'3dcomtech', url:'https://www.3dcomtech.com.br/'}, novatec: {name:'Novatec', url:'https://novatec.com.br/'}
+  oracle: {name:'Oracle', logo:'logo-oracle.svg', url:'https://www.oracle.com/br/'},
+  tlc: {name:'Tech Leads Club', logo:'tech-leads-club.png', url:'https://www.techleads.club/'},
+  estilo: {name:'Estilo de TI', logo:'estilo-de-ti.svg', url:'https://estilodeti.com.br/'},   velocity: {name:'Velocity', logo:'velocity.png', url:'https://studiovelocity.com.br/'},
+  gupy: {name:'Gupy', logo:'gupy.png', url:'https://www.gupy.io/'},
+  hostgator: {name:'HostGator', logo:'hostgator.png', url:'https://www.hostgator.com.br/'},
+  comtech: {name:'3dcomtech', logo:'comtech.png', dark:true, url:'https://www.3dcomtech.com.br/'},
+  novatec: {name:'Novatec', logo:'novatec.png', url:'https://novatec.com.br/'}
 };
 export const communities = ['bugado','codigo','connect','leitura','tlc','wohackers','mulheres','estatidados','estatistica'];
 export const supporters = ['comtech','anhembi','casadocodigo','estilo','gupy','hostgator','humasynk','ibm','linuxtips','novatec','oracle','velocity','lovable','dasa'];
-export const exhibitors = [];
-
 export const talks = {
     "rosana":  {
                    "title":  "Arquitetura Front-end na prática: construindo aplicações escaláveis e sustentáveis",

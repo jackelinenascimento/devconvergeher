@@ -1,6 +1,6 @@
 // Execute node render.mjs após editar event.mjs. A Netlify publica a raiz diretamente.
 import { writeFileSync } from 'node:fs';
-import { event, rooms, speakers, mentors, organizations, communities, supporters, exhibitors, activities, talks } from './event.mjs';
+import { event, rooms, speakers, mentors, organizations, communities, supporters, activities, talks } from './event.mjs';
 
 function render(){
 
@@ -94,7 +94,6 @@ ${directory()}</div></section>
 <dialog id="person-dialog" aria-labelledby="person-title"><form method="dialog"><button autofocus>Fechar</button></form><h2 id="person-title"></h2><div id="person-content"></div></dialog>
 <section id="comunidades" class="wrap section"><h2>Comunidades parceiras</h2>${partners(communities)}</section>
 <section class="wrap section compact"><h2>Apoiadores</h2>${partners(supporters)}</section>
-<section class="wrap section compact"><h2>Expositores</h2><p>O Espaço de Exposição reúne expositores, comunidades e cafeteria.</p>${exhibitors.length ? partners(exhibitors) : '<p>A lista de expositores será divulgada em breve.</p>'}</section>
 <section id="informacoes" class="tint"><div class="section wrap"><h2>Informações gerais</h2><dl>
 <dt>Data e credenciamento</dt><dd>${date}. Credenciamento das ${first.start} às ${first.end}.</dd>
 <dt>Como chegar</dt><dd>${event.venue}<br>${address} · <a href="${escape(map)}">Abrir no mapa</a></dd>
