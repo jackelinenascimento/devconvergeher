@@ -1,24 +1,101 @@
-﻿const filters = document.querySelector('.filters');
+const agenda = document.querySelector('#programacao');
+const controls = document.querySelector('#controls');
+const slots = document.querySelector('#slots');
 const room = document.querySelector('#room');
 const activity = document.querySelector('#activity');
-const cards = [...document.querySelectorAll('.sessions article')];
-const slots = document.querySelectorAll('.slot');
-function addOptions(select, values) {
-  for (const value of new Set(values)) select.add(new Option(value, value));
+const cards = [...slots.querySelectorAll('.activity')];
+const statusLine = document.querySelector('#status');
+const clock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: agenda.dataset.zone, year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+
+function updateIndicators() {
+  const parts = Object.fromEntries(clock.formatToParts(new Date()).map(p => [p.type, p.value]));
+  const today = [parts.year, parts.month, parts.day].join('-') === agenda.dataset.date;
+  const now = parts.hour + ':' + parts.minute;
+  const next = cards.find(card => card.dataset.start > now)?.dataset.start;
+  for (const card of cards) {
+    const {start, end} = card.dataset;
+    const live = start <= now && (end ? now < end : now === start);
+    const label = today && (live ? 'Em andamento' : start === next ? 'A seguir' : '');
+    const badge = card.querySelector('.indicator');
+    if (label && !badge) {
+      const span = document.createElement('span');
+      span.className = 'indicator';
+      span.textContent = label;
+      card.querySelector('.meta').after(span);
+    } else if (label) {
+      badge.textContent = label;
+    } else {
+      badge?.remove();
+    }
+  }
 }
-addOptions(room, cards.map(card => card.dataset.room));
-addOptions(activity, cards.flatMap(card => card.dataset.type.split(' ')));
-function filterSchedule() {
+
+function makeGroup(label) {
+  const section = document.createElement('section');
+  section.className = 'slot';
+  const heading = document.createElement('h3');
+  heading.textContent = label;
+  const group = document.createElement('div');
+  group.className = 'sessions';
+  section.append(heading, group);
+  slots.append(section);
+  return group;
+}
+
+function showSchedule() {
+  slots.replaceChildren();
+  const groups = new Map();
+  const byRoom = controls.elements.view.value === 'room';
   let count = 0;
   for (const card of cards) {
-    const matchesRoom = !room.value || room.value === card.dataset.room;
-    const matchesActivity = !activity.value || card.dataset.type.split(' ').includes(activity.value);
-    card.hidden = !(matchesRoom && matchesActivity);
-    if (!card.hidden) count++;
+    const data = card.dataset;
+    if (room.value && data.room !== room.value) continue;
+    if (activity.value && !data.types.split('/').includes(activity.value)) continue;
+    const roomLabel = data.room ? room.querySelector('option[value="' + data.room + '"]').textContent : 'Intervalos gerais';
+    const label = byRoom ? roomLabel : data.start;
+    if (!groups.has(label)) groups.set(label, makeGroup(label));
+    groups.get(label).append(card);
+    count++;
   }
-  for (const slot of slots) slot.hidden = !slot.querySelector('article:not([hidden])');
-  document.querySelector('#status').textContent = count ? count + (count === 1 ? ' atividade na grade.' : ' atividades na grade.') : 'Nenhuma atividade para esta combinação.';
+  statusLine.textContent = count === 0 ? 'Nenhuma atividade encontrada. Experimente limpar os filtros.'
+    : count === 1 ? '1 atividade' : count + ' atividades';
 }
-filters.addEventListener('change', filterSchedule);
-filters.hidden = false;
-filterSchedule();
+
+function clearFilters() {
+  room.value = '';
+  activity.value = '';
+  showSchedule();
+}
+
+const dialog = document.querySelector('#person-dialog');
+if (typeof dialog.showModal === 'function') {
+  document.querySelectorAll('summary[data-person]').forEach(trigger => {
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      const profile = document.getElementById('perfil-' + trigger.dataset.person);
+      document.querySelector('#person-title').textContent = profile.querySelector('strong').textContent;
+      const content = document.querySelector('#person-content');
+      content.replaceChildren(profile.querySelector('.detail-body').cloneNode(true));
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+  });
+  dialog.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = link.hash.slice(1);
+    if (!document.getElementById(id)) clearFilters();
+    dialog.close();
+    document.getElementById(id)?.focus();
+  });
+}
+controls.addEventListener('change', showSchedule);
+document.querySelector('#clear').addEventListener('click', clearFilters);
+controls.hidden = false;
+showSchedule();
+updateIndicators();
+setInterval(updateIndicators, 15000);

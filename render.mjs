@@ -1,0 +1,108 @@
+// Execute node render.mjs após editar event.mjs. A Vercel serve public/ diretamente.
+import { writeFileSync } from 'node:fs';
+import { event, rooms, speakers, mentors, organizations, communities, supporters, exhibitors, activities, talks } from './event.mjs';
+
+function render(){
+
+  const people = {...speakers,...mentors};
+  const first = activities[0], last = activities.at(-1);
+  const localDate = new Date(event.date + 'T12:00:00-03:00');
+  const date = localDate.toLocaleDateString('pt-BR',{timeZone:event.zone,day:'numeric',month:'long',year:'numeric'});
+  const address = `${event.street} · ${event.district}, ${event.city}`;
+  const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(event.venue + ', ' + address);
+  const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const options = entries => entries.map(([id,label])=>`<option value="${escape(id)}">${escape(label)}</option>`).join('');
+  const types = [...new Set(activities.flatMap(a=>a.types))];
+  function sessionTitle(a) {
+    return a.title || talks[a.personId]?.title || a.types[0];
+  }
+
+  function participantDetails(id) {
+    const p = people[id];
+    const sessions = activities.filter(a => a.personId === id);
+    return `<div class="detail-body">
+      ${p.bio ? `<p class="bio">${escape(p.bio)}</p>` : ''}
+      <a href="${p.url}">LinkedIn de ${escape(p.name)}</a>
+      <h3>Atividades no evento</h3>
+      ${sessions.map(a => `<p><a href="#${a.id}">${escape(sessionTitle(a))}</a><br>${a.start} – ${a.end} · ${rooms[a.room]}</p>`).join('')}
+      ${talks[id]?.summary ? `<p>${escape(talks[id].summary)}</p>` : ''}
+    </div>`;
+  }
+
+  function card(a) {
+    const p = people[a.personId], org = organizations[a.organization];
+    return `<article class="activity" id="${a.id}" data-room="${a.room || ''}" data-types="${a.types.join('/')}" data-start="${a.start}" data-end="${a.end || ''}" tabindex="-1">
+        <div class="meta"><span>${a.start}${a.end ? ' – '+a.end : ' · manhã'}</span>${a.room ? `<span>${rooms[a.room]}</span>` : ''}</div>
+        <span class="kind">${a.types.join(' · ')}</span>
+        <h4>${escape(sessionTitle(a))}</h4>
+        ${p ? `<details class="session-details"><summary data-person="${a.personId}"><img src="${p.photo}" width="40" height="40" loading="lazy" alt="">${escape(p.name)}</summary>${participantDetails(a.personId)}</details>` : ''}
+        ${a.note ? `<p>${escape(a.note)}</p>` : ''}
+        ${org ? `<details><summary>Detalhes do workshop</summary><p>${a.capacity} participantes.</p><a href="${org.url}">Site da ${org.name}</a></details>` : ''}
+      </article>`;
+  }
+
+  function directory() {
+    const ordered = Object.entries(people).sort(([,a],[,b]) => a.name.localeCompare(b.name, 'pt-BR'));
+    return `<div class="profiles">${ordered.map(([id,p]) => `
+      <details class="profile" id="perfil-${id}"><summary data-person="${id}">
+        <img width="320" height="256" loading="lazy" src="${p.photo}" alt="">
+        <strong>${escape(p.name)}</strong>${p.professional ? `<small>${escape(p.professional)}</small>` : ''}
+      </summary>${participantDetails(id)}</details>`).join('')}</div>`;
+  }
+  function partners(ids) {
+    return `<ul class="partners">${ids.map(id=>{
+      const o=organizations[id];
+      const label = `${o.logo ? `<img ${o.dark?'class="dark" ':''}src="assets/logos/${o.logo}" alt="" width="128" height="60" loading="lazy">` : ''}<span>${escape(o.name)}</span>`;
+      return `<li>${o.url ? `<a href="${escape(o.url)}">${label}</a>` : label}</li>`;
+    }).join('\n')}</ul>`;
+  }
+  const schema = {'@context':'https://schema.org','@type':'Event',name:event.name,description:event.description,startDate:`${event.date}T${first.start}:00-03:00`,endDate:`${event.date}T${last.end}:00-03:00`,isAccessibleForFree:true,image:event.shareImage,location:{'@type':'Place',name:event.venue,address:{'@type':'PostalAddress',streetAddress:event.street,addressLocality:event.city,addressRegion:'SP',addressCountry:'BR'}},url:event.registration};
+  const title=event.name+' · Programação de 12 de dezembro';
+  const description=`Consulte horários, ambientes, palestras e mentorias do ${event.name}, em ${event.city}, e inscreva-se gratuitamente pelo Luma.`;
+  return `<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title}</title><meta name="description" content="${description}">
+  <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
+  <meta property="og:image" content="${event.shareImage}"><meta property="og:image:alt" content="Banner oficial do ${event.name}">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${event.shareImage}">
+  <script type="application/ld+json">${JSON.stringify(schema)}</script>
+  <link rel="stylesheet" href="style.css"><script src="agenda.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#programacao">Ir para a programação</a>
+<header><div class="wrap bar"><a class="brand" href="#inicio">DevConverge <b>HER</b></a>
+<nav aria-label="Principal"><a href="#programacao">Programação</a><a href="#pessoas">Participantes</a><a href="#comunidades">Comunidades</a><a href="#informacoes">Informações gerais</a><a href="${event.registration}">Inscrições</a></nav></div></header>
+<main id="inicio">
+<section class="hero"><div class="wrap intro"><div><p class="eyebrow">${date} · ${event.city}</p>
+<h1>DevConverge <span>LATAM HER</span></h1><p class="lead">${event.description}</p>
+<p>${event.venue}<br>${address}</p>
+<div class="actions"><a class="primary" href="#programacao">Ver programação</a><a href="${event.registration}">Inscreva-se no Luma</a></div>
+<small>Evento gratuito · Inscrições sujeitas à aprovação</small></div>
+<img class="banner" src="assets/banner.png" alt="Banner oficial do DevConverge LATAM HER com retratos das organizadoras" width="1080" height="1080"></div></section>
+<section id="programacao" class="section wrap" data-date="${event.date}" data-zone="${event.zone}">
+<p class="eyebrow">Sábado · ${date}</p><h2>Programação</h2>
+<form id="controls" hidden><fieldset><legend>Visualização</legend><label><input type="radio" name="view" value="time" checked> Por horário</label><label><input type="radio" name="view" value="room"> Por ambiente</label></fieldset>
+<div class="filters"><label for="room">Ambiente<select id="room"><option value="">Todos os ambientes</option>${options(Object.entries(rooms))}</select></label>
+<label for="activity">Tipo de atividade<select id="activity"><option value="">Todas as atividades</option>${options(types.map(t=>[t,t]))}</select></label><button type="button" id="clear">Limpar filtros</button></div></form>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="slots">${[...new Set(activities.map(a=>a.start))].map(start=>`<section class="slot"><h3>${start}</h3><div class="sessions">${activities.filter(a=>a.start===start).map(card).join('\n')}</div></section>`).join('\n')}</div></section>
+<section id="pessoas" class="tint"><div class="wrap section"><h2>Conheça quem faz parte do evento</h2>
+${directory()}</div></section>
+<dialog id="person-dialog" aria-labelledby="person-title"><form method="dialog"><button autofocus>Fechar</button></form><h2 id="person-title"></h2><div id="person-content"></div></dialog>
+<section id="comunidades" class="wrap section"><h2>Comunidades parceiras</h2>${partners(communities)}</section>
+<section class="wrap section compact"><h2>Apoiadores</h2>${partners(supporters)}</section>
+<section class="wrap section compact"><h2>Expositores</h2><p>O Espaço de Exposição reúne expositores, comunidades e cafeteria.</p>${exhibitors.length ? partners(exhibitors) : '<p>A lista de expositores será divulgada em breve.</p>'}</section>
+<section id="informacoes" class="tint"><div class="section wrap"><h2>Informações gerais</h2><dl>
+<dt>Data e credenciamento</dt><dd>${date}. Credenciamento das ${first.start} às ${first.end}.</dd>
+<dt>Como chegar</dt><dd>${event.venue}<br>${address} · <a href="${escape(map)}">Abrir no mapa</a></dd>
+<dt>Alimentação</dt><dd>O evento oferece o café de boas-vindas e o café da tarde. O almoço é por conta de cada participante.</dd>
+<dt>Área de exposição</dt><dd>A cafeteria e as comunidades ficam no Espaço de Exposição.</dd>
+<dt>Inscrições</dt><dd>Evento gratuito, com vagas limitadas e inscrição sujeita à aprovação. <a href="${event.registration}">Solicitar inscrição no Luma</a></dd></dl></div></section></main>
+<footer><div class="wrap bar"><strong>${event.name}</strong><div class="actions"><a href="${event.registration}">Inscrições no Luma</a><a href="${event.linkedin}">LinkedIn do DevConverge</a></div></div></footer>
+</body></html>\n`;
+}
+
+writeFileSync(new URL('./public/index.html', import.meta.url), render().replace(/^[ \t]+\n/gm, ''));
