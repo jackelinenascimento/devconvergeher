@@ -1,4 +1,4 @@
-// Execute node render.mjs após editar event.mjs. A Vercel serve public/ diretamente.
+// Execute node render.mjs após editar event.mjs. A Netlify publica a raiz diretamente.
 import { writeFileSync } from 'node:fs';
 import { event, rooms, speakers, mentors, organizations, communities, supporters, exhibitors, activities, talks } from './event.mjs';
 
@@ -105,4 +105,4 @@ ${directory()}</div></section>
 </body></html>\n`;
 }
 
-writeFileSync(new URL('./public/index.html', import.meta.url), render().replace(/^[ \t]+\n/gm, ''));
+writeFileSync(new URL('./index.html', import.meta.url), render().replace(/^[ \t]+\n/gm, ''));
