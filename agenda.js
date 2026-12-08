@@ -77,7 +77,7 @@ if (typeof dialog.showModal === 'function') {
     trigger.addEventListener('click', event => {
       event.preventDefault();
       const profile = document.getElementById('perfil-' + trigger.dataset.person);
-      document.querySelector('#person-title').textContent = profile.querySelector('strong').textContent;
+      document.querySelector('#person-title').textContent = profile.querySelector('img').alt;
       const content = document.querySelector('#person-content');
       content.replaceChildren(profile.querySelector('.detail-body').cloneNode(true));
       dialog.showModal();

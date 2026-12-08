@@ -87,26 +87,22 @@ button { cursor: pointer; }
 .person-link img { border-radius: 50%; object-fit: cover; flex: none; }
 .tint { background: #f7efee; }
 .profiles {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: 1.35rem 1rem;
+  gap: .55rem;
 }
 .profile summary { display: block; list-style: none; }
 .profile summary::-webkit-details-marker { display: none; }
 summary { cursor: pointer; }
-.profile summary:hover strong, .session-details summary:hover { text-decoration: underline; }
+.session-details summary:hover { text-decoration: underline; }
 .profile img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 1;
   object-fit: cover;
   object-position: center 35%;
-  border-radius: .4rem;
-  margin-bottom: .45rem;
 }
-.profile strong, .profile small { display: block; overflow-wrap: anywhere; }
-.profile small { color: var(--muted); line-height: 1.35; }
 .session-details summary { color: var(--wine); padding-block: .35rem; }
 .session-details summary img { vertical-align: middle; object-fit: cover; border-radius: 50%; margin-right: .5rem; }
 .detail-body { overflow-wrap: anywhere; }
@@ -126,7 +122,7 @@ summary { cursor: pointer; }
 #person-dialog form { padding: 0; background: transparent; text-align: right; }
 #person-title { font-size: 1.6rem; margin: .4rem 0; }
 @media (min-width: 44rem) {
-  .profiles { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .profiles { grid-template-columns: repeat(3, minmax(0,1fr)); }
 }
 @media (min-width: 68rem) {
   .profiles { grid-template-columns: repeat(5, minmax(0,1fr)); }

@@ -45,9 +45,8 @@ function render(){
   function directory() {
     const ordered = Object.entries(people).sort(([,a],[,b]) => a.name.localeCompare(b.name, 'pt-BR'));
     return `<div class="profiles">${ordered.map(([id,p]) => `
-      <details class="profile" id="perfil-${id}"><summary data-person="${id}">
-        <img width="320" height="256" loading="lazy" src="${p.photo}" alt="">
-        <strong>${escape(p.name)}</strong>${p.professional ? `<small>${escape(p.professional)}</small>` : ''}
+      <details class="profile" id="perfil-${id}"><summary data-person="${id}" aria-label="Abrir detalhes de ${escape(p.name)}">
+        <img width="320" height="320" loading="lazy" src="${p.photo}" alt="${escape(p.name)}">
       </summary>${participantDetails(id)}</details>`).join('')}</div>`;
   }
   function partners(ids) {
@@ -90,7 +89,7 @@ function render(){
 <label for="activity">Tipo de atividade<select id="activity"><option value="">Todas as atividades</option>${options(types.map(t=>[t,t]))}</select></label><button type="button" id="clear">Limpar filtros</button></div></form>
 <p id="status" role="status" aria-live="polite"></p>
 <div id="slots">${[...new Set(activities.map(a=>a.start))].map(start=>`<section class="slot"><h3>${start}</h3><div class="sessions">${activities.filter(a=>a.start===start).map(card).join('\n')}</div></section>`).join('\n')}</div></section>
-<section id="pessoas" class="tint"><div class="wrap section"><h2>Conheça quem faz parte do evento</h2>
+<section id="pessoas" class="tint"><div class="wrap section"><h2>Palestrantes e mentoras</h2>
 ${directory()}</div></section>
 <dialog id="person-dialog" aria-labelledby="person-title"><form method="dialog"><button autofocus>Fechar</button></form><h2 id="person-title"></h2><div id="person-content"></div></dialog>
 <section id="comunidades" class="wrap section"><h2>Comunidades parceiras</h2>${partners(communities)}</section>
