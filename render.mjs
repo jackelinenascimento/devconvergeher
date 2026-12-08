@@ -6,7 +6,7 @@ function render(){
 
   const people = {...speakers,...mentors};
   const first = activities[0], last = activities.at(-1);
-  const featuredSupporters = ['anhembi','humasynk','hostgator'];
+  const featuredSupporters = ['anhembi','humasynk','ibm','hostgator','oracle'];
   const lastSupporters = ['comtech'];
   const featuredCommunities = ['codigo','leitura','mulheres','wohackers','connect','tlc'];
   const orderedCommunities = [
