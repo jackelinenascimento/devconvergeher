@@ -15,28 +15,28 @@
 <header><div class="wrap bar"><a class="brand" href="#inicio">DevConverge <b>LATAM HER</b></a>
 <nav aria-label="Principal"><a href="#programacao">Programação</a><a href="#pessoas">Participantes</a><a href="#comunidades">Comunidades</a><a href="#informacoes">Informações gerais</a><a href="https://luma.com/devconvergeher">Inscrições</a></nav></div></header>
 <main id="inicio">
-<section class="hero"><div class="wrap intro"><div class="hero-copy"><p class="eyebrow">12 de dezembro de 2026 · São Paulo</p>
+<section class="hero"><div class="wrap intro"><div class="hero-copy"><p class="eyebrow">12 de dezembro de 2026 · 9h–17h30 · São Paulo</p>
 <h1>DevConverge <span>LATAM HER</span></h1><p class="lead">Um encontro de tecnologia organizado por mulheres e aberto a todas as pessoas.</p>
 <p>Universidade Anhembi Morumbi · Unidade Mooca<br>Rua Dr. Almeida Lima, 1.134 · Mooca, São Paulo</p>
 <div class="actions"><a class="primary" href="#programacao">Ver programação</a><a href="https://luma.com/devconvergeher">Inscreva-se no Luma</a></div>
 <small>Evento gratuito · Inscrições sujeitas à aprovação</small></div></div></section>
 <section id="programacao" class="section wrap" data-date="2026-12-12" data-zone="America/Sao_Paulo">
 <p class="eyebrow">Sábado · 12 de dezembro de 2026</p><h2>Programação</h2>
-<form id="controls" hidden><fieldset><legend>Visualização</legend><label><input type="radio" name="view" value="time" checked> Por horário</label><label><input type="radio" name="view" value="room"> Por ambiente</label></fieldset>
-<div class="filters"><label for="room">Ambiente<select id="room"><option value="">Todos os ambientes</option><option value="biblioteca">Biblioteca</option><option value="palestras">Sala de Palestras</option><option value="mentorias">Sala de Mentorias</option><option value="laboratorio">Laboratório</option></select></label>
-<label for="activity">Tipo de atividade<select id="activity"><option value="">Todas as atividades</option><option value="Recepção">Recepção</option><option value="Intervalo">Intervalo</option><option value="Abertura">Abertura</option><option value="Ideathon">Ideathon</option><option value="Palestra">Palestra</option><option value="Mentoria">Mentoria</option><option value="Workshop">Workshop</option><option value="Encerramento">Encerramento</option></select></label><button type="button" id="clear">Limpar filtros</button></div></form>
+<form id="controls" hidden><fieldset class="view-switch" aria-label="Visualização">
+<label><input type="radio" name="view" value="time" checked><span>Por horário</span></label><label><input type="radio" name="view" value="room"><span>Por ambiente</span></label>
+</fieldset></form>
 <p id="status" role="status" aria-live="polite"></p>
-<div id="slots"><section class="slot"><h3>09:00</h3><div class="sessions"><article class="activity" id="biblioteca-0900" data-room="biblioteca" data-types="Recepção/Intervalo" data-start="09:00" data-end="09:30" tabindex="-1">
-        <div class="meta"><span>09:00 – 09:30</span><span>Biblioteca</span></div>
+<div id="slots"><section class="slot"><h3>09:00</h3><div class="sessions"><article class="activity" id="geral-0900" data-room="" data-room-name="Intervalos gerais" data-types="Recepção/Intervalo" data-start="09:00" data-end="09:30" tabindex="-1">
+        <div class="meta"><span>09:00 – 09:30</span></div>
         <span class="kind">Recepção · Intervalo</span>
         <h4>Credenciamento e café de boas-vindas</h4>
       </article></div></section>
-<section class="slot"><h3>09:30</h3><div class="sessions"><article class="activity" id="biblioteca-0930" data-room="biblioteca" data-types="Abertura/Ideathon" data-start="09:30" data-end="10:00" tabindex="-1">
+<section class="slot"><h3>09:30</h3><div class="sessions"><article class="activity" id="biblioteca-0930" data-room="biblioteca" data-room-name="Biblioteca" data-types="Abertura/Ideathon" data-start="09:30" data-end="10:00" tabindex="-1">
         <div class="meta"><span>09:30 – 10:00</span><span>Biblioteca</span></div>
         <span class="kind">Abertura · Ideathon</span>
         <h4>Abertura e instruções para a dinâmica do Ideathon</h4>
       </article></div></section>
-<section class="slot"><h3>10:00</h3><div class="sessions"><article class="activity" id="biblioteca-1000" data-room="biblioteca" data-types="Palestra" data-start="10:00" data-end="10:50" tabindex="-1">
+<section class="slot"><h3>10:00</h3><div class="sessions"><article class="activity" id="biblioteca-1000" data-room="biblioteca" data-room-name="Biblioteca" data-types="Palestra" data-start="10:00" data-end="10:50" tabindex="-1">
         <div class="meta"><span>10:00 – 10:50</span><span>Biblioteca</span></div>
         <span class="kind">Palestra</span>
         <h4>Sim, Eu Posso: Como Assumir o Protagonismo da Minha Carreira em Tecnologia</h4>
@@ -51,13 +51,13 @@ Atua ativamente na comunidade tech como voluntária, palestrante e coordenadora 
       <p>Ser mulher na tecnologia é enfrentar desafios, romper barreiras e, muitas vezes, precisar acreditar em si mesma antes que outros reconheçam o seu potencial. Nesta palestra, vamos conversar sobre como direcionar a carreira com mais clareza, transformar inseguranças em movimento, fortalecer a autoconfiança e aproveitar oportunidades sem esperar estar “100% pronta”. Um encontro para mulheres que desejam ocupar seu espaço, fazer escolhas conscientes e construir uma trajetória profissional com coragem, propósito e protagonismo.</p>
     </div></details>
       </article>
-<article class="activity" id="palestras-1000" data-room="palestras" data-types="Palestra" data-start="10:00" data-end="10:50" tabindex="-1">
+<article class="activity" id="palestras-1000" data-room="palestras" data-room-name="Sala de Palestras" data-types="Palestra" data-start="10:00" data-end="10:50" tabindex="-1">
         <div class="meta"><span>10:00 – 10:50</span><span>Sala de Palestras</span></div>
         <span class="kind">Palestra</span>
         <h4>Do Prompt à Especificação: dominando SDD com Codex e Claude Code</h4>
-        <details class="session-details"><summary data-person="nikolly"><img src="assets/nikolly.jpg" width="40" height="40" loading="lazy" alt="">Nikolly Lourenço Amancio</summary><div class="detail-body">
-      <p class="bio">Nikolly Amancio é  Cloud Solution Engineer na Oracle, com foco em Inteligência Artificial Generativa e soluções em nuvem na Oracle Cloud Infrastructure (OCI). Atua no desenvolvimento de assistentes de IA e sistemas que conectam dados, automação e modelos de linguagem, utilizando RAG e bancos de dados vetoriais. Possui certificações Oracle em Cloud, IA, Ciência de Dados e Vector Search. Compartilha conhecimento por meio de palestras e iniciativas educacionais, tornando conceitos de IA, cloud e dados mais acessíveis e conectados a aplicações reais.</p>
-      <a href="https://www.linkedin.com/in/nikolly-lourenco-amancio/">LinkedIn de Nikolly Lourenço Amancio</a>
+        <details class="session-details"><summary data-person="nikolly"><img src="assets/nikolly.jpg" width="40" height="40" loading="lazy" alt="">Nikolly Amancio</summary><div class="detail-body">
+      <p class="bio">Nikolly Amancio é Cloud Solution Engineer na Oracle, com foco em Inteligência Artificial Generativa e soluções em nuvem na Oracle Cloud Infrastructure (OCI). Atua no desenvolvimento de assistentes de IA e sistemas que conectam dados, automação e modelos de linguagem, utilizando RAG e bancos de dados vetoriais. Possui certificações Oracle em Cloud, IA, Ciência de Dados e Vector Search. Compartilha conhecimento por meio de palestras e iniciativas educacionais, tornando conceitos de IA, cloud e dados mais acessíveis e conectados a aplicações reais.</p>
+      <a href="https://www.linkedin.com/in/nikolly-lourenco-amancio/">LinkedIn de Nikolly Amancio</a>
       <h3>Atividades no evento</h3>
       <p><a href="#palestras-1000">Do Prompt à Especificação: dominando SDD com Codex e Claude Code</a><br>10:00 – 10:50 · Sala de Palestras</p>
       <p>Você já pediu para uma inteligência artificial desenvolver alguma funcionalidade e recebeu algo completamente diferente do que imaginava?
@@ -71,7 +71,7 @@ De forma prática e acessível, vamos aprender como estruturar instruções clar
 O objetivo é mostrar que desenvolver com IA vai muito além de pedir código: é saber comunicar, planejar e validar o que realmente queremos construir.</p>
     </div></details>
       </article>
-<article class="activity" id="mentorias-1000" data-room="mentorias" data-types="Mentoria" data-start="10:00" data-end="10:50" tabindex="-1">
+<article class="activity" id="mentorias-1000" data-room="mentorias" data-room-name="Sala de Mentorias" data-types="Mentoria" data-start="10:00" data-end="10:50" tabindex="-1">
         <div class="meta"><span>10:00 – 10:50</span><span>Sala de Mentorias</span></div>
         <span class="kind">Mentoria</span>
         <h4>Workflow de desenvolvimento com IA no front end</h4>
@@ -82,13 +82,13 @@ O objetivo é mostrar que desenvolver com IA vai muito além de pedir código: �
       <p><a href="#mentorias-1000">Workflow de desenvolvimento com IA no front end</a><br>10:00 – 10:50 · Sala de Mentorias</p>
     </div></details>
       </article>
-<article class="activity" id="laboratorio-1000" data-room="laboratorio" data-types="Workshop" data-start="10:00" data-end="12:00" tabindex="-1">
+<article class="activity" id="laboratorio-1000" data-room="laboratorio" data-room-name="Laboratório" data-types="Workshop" data-start="10:00" data-end="12:00" tabindex="-1">
         <div class="meta"><span>10:00 – 12:00</span><span>Laboratório</span></div>
         <span class="kind">Workshop</span>
         <h4>Workshop Connect Byte</h4>
         <details><summary>Detalhes do workshop</summary><p>20 participantes.</p><a href="https://www.connect-byte.org/">Site da Connect Byte</a></details>
       </article></div></section>
-<section class="slot"><h3>11:00</h3><div class="sessions"><article class="activity" id="biblioteca-1100" data-room="biblioteca" data-types="Palestra" data-start="11:00" data-end="11:50" tabindex="-1">
+<section class="slot"><h3>11:00</h3><div class="sessions"><article class="activity" id="biblioteca-1100" data-room="biblioteca" data-room-name="Biblioteca" data-types="Palestra" data-start="11:00" data-end="11:50" tabindex="-1">
         <div class="meta"><span>11:00 – 11:50</span><span>Biblioteca</span></div>
         <span class="kind">Palestra</span>
         <h4>O Código Não é Mais o Seu Principal Problema</h4>
@@ -97,12 +97,10 @@ O objetivo é mostrar que desenvolver com IA vai muito além de pedir código: �
       <a href="https://www.linkedin.com/in/damianacosta/">LinkedIn de Damiana Costa</a>
       <h3>Atividades no evento</h3>
       <p><a href="#biblioteca-1100">O Código Não é Mais o Seu Principal Problema</a><br>11:00 – 11:50 · Biblioteca</p>
-      <p>A IA já consegue gerar funções, testes e até aplicações inteiras. Mas será que isso significa que estamos construindo software melhor?
-
-Você pode mostrar situações como uma API que funciona, mas não escala; uma funcionalidade que resolve o problema errado; ou um código gerado por IA que ninguém entende.</p>
+      <p>A IA já consegue gerar funções, testes e até aplicações inteiras. Mas será que isso significa que estamos construindo software melhor?</p>
     </div></details>
       </article>
-<article class="activity" id="palestras-1100" data-room="palestras" data-types="Palestra" data-start="11:00" data-end="11:50" tabindex="-1">
+<article class="activity" id="palestras-1100" data-room="palestras" data-room-name="Sala de Palestras" data-types="Palestra" data-start="11:00" data-end="11:50" tabindex="-1">
         <div class="meta"><span>11:00 – 11:50</span><span>Sala de Palestras</span></div>
         <span class="kind">Palestra</span>
         <h4>Alert Fatigue na era da IA - Como reduzir incidentes recorrentes</h4>
@@ -114,7 +112,7 @@ Você pode mostrar situações como uma API que funciona, mas não escala; uma f
       <p>Como podemos evoluir de uma observabilidade focada em detectar e reagir a falhas para uma engenharia de confiabilidade capaz de aprender com incidentes anteriores, testar hipóteses e reduzir sua recorrência utilizando IA.</p>
     </div></details>
       </article>
-<article class="activity" id="mentorias-1100" data-room="mentorias" data-types="Mentoria" data-start="11:00" data-end="11:50" tabindex="-1">
+<article class="activity" id="mentorias-1100" data-room="mentorias" data-room-name="Sala de Mentorias" data-types="Mentoria" data-start="11:00" data-end="11:50" tabindex="-1">
         <div class="meta"><span>11:00 – 11:50</span><span>Sala de Mentorias</span></div>
         <span class="kind">Mentoria</span>
         <h4>Em transição de carreira para tech? Como usar hackathons para construir portfólio e se destacar nas entrevistas</h4>
@@ -126,12 +124,12 @@ Você pode mostrar situações como uma API que funciona, mas não escala; uma f
       <p>Muitas pessoas em início de carreira ou transição para tecnologia travam na hora das entrevistas por acreditarem que não têm experiência prática suficiente para mostrar. Nesta sessão, vamos conversar sobre como os hackathons funcionam como um verdadeiro acelerador de carreira: muito além de competir ou codar rápido, participar de desafios práticos desenvolve trabalho em equipe, resolução de problemas sob prazo, comunicação e entrega de valor real. Você vai aprender como empacotar a experiência de um hackathon (mesmo sem ganhar ou sem ser especialista técnico) em cases concretos de portfólio e histórias estratégicas para responder às perguntas mais difíceis dos recrutadores e gestores.</p>
     </div></details>
       </article></div></section>
-<section class="slot"><h3>12:00</h3><div class="sessions"><article class="activity" id="geral-1200" data-room="" data-types="Intervalo" data-start="12:00" data-end="13:00" tabindex="-1">
+<section class="slot"><h3>12:00</h3><div class="sessions"><article class="activity" id="geral-1200" data-room="" data-room-name="Intervalos gerais" data-types="Intervalo" data-start="12:00" data-end="13:00" tabindex="-1">
         <div class="meta"><span>12:00 – 13:00</span></div>
         <span class="kind">Intervalo</span>
         <h4>Almoço</h4>
       </article></div></section>
-<section class="slot"><h3>13:00</h3><div class="sessions"><article class="activity" id="biblioteca-1300" data-room="biblioteca" data-types="Palestra" data-start="13:00" data-end="13:50" tabindex="-1">
+<section class="slot"><h3>13:00</h3><div class="sessions"><article class="activity" id="biblioteca-1300" data-room="biblioteca" data-room-name="Biblioteca" data-types="Palestra" data-start="13:00" data-end="13:50" tabindex="-1">
         <div class="meta"><span>13:00 – 13:50</span><span>Biblioteca</span></div>
         <span class="kind">Palestra</span>
         <h4>Java em produção: o que acontece depois do deploy?</h4>
@@ -144,33 +142,19 @@ MBA em Data Science e Analytics pela USP/ESALQ e pós-graduada em Engenharia de 
       <p>A partir de uma visão prática da engenharia de software, vamos além do desenvolvimento e discutiremos os desafios que surgem quando uma aplicação chega à produção: observabilidade, confiabilidade, engenharia de plataforma e operação.</p>
     </div></details>
       </article>
-<article class="activity" id="palestras-1300" data-room="palestras" data-types="Palestra" data-start="13:00" data-end="13:50" tabindex="-1">
+<article class="activity" id="palestras-1300" data-room="palestras" data-room-name="Sala de Palestras" data-types="Workshop" data-start="13:00" data-end="13:50" tabindex="-1">
         <div class="meta"><span>13:00 – 13:50</span><span>Sala de Palestras</span></div>
-        <span class="kind">Palestra</span>
+        <span class="kind">Workshop</span>
         <h4>IBM Bob: A Nova Era do Desenvolvimento Guiado por Inteligência Artificial</h4>
         <details class="session-details"><summary data-person="matheus"><img src="assets/matheus.jpg" width="40" height="40" loading="lazy" alt="">Matheus Oliveira</summary><div class="detail-body">
       <p class="bio">Contribui para projetos de código aberto no ecossistema Quarkus e ajuda profissionais Java a desenvolver aplicações nativas de nuvem.</p>
       <a href="https://www.linkedin.com/in/omatheusmesmo/">LinkedIn de Matheus Oliveira</a>
       <h3>Atividades no evento</h3>
       <p><a href="#palestras-1300">IBM Bob: A Nova Era do Desenvolvimento Guiado por Inteligência Artificial</a><br>13:00 – 13:50 · Sala de Palestras</p>
-      <p>Atenção: O ecossistema de desenvolvimento de software mudou. Hoje, utilizar Inteligência Artificial não é mais um diferencial: é pré-requisito para quem quer se manter relevante.
-
-Se você quer entender como o IBM Bob atua como um parceiro estratégico na codificação, automação e resolução de problemas complexos, este workshop foi feito para você.
-
-Neste workshop prático, você vai aprender:
-
-Como integrar o IBM Bob no seu fluxo diário de trabalho para quadruplicar sua produtividade.
-
-Melhores práticas de prompting técnico e engenharia de contexto para obter código limpo e seguro.
-
-Estudo de caso real: do problema ao código funcional em minutos.
-
-Para quem é: Desenvolvedores, arquitetos de software e líderes técnicos que querem sair na frente e liderar a transformação tecnológica.
-
-Garanta sua vaga agora e transforme a forma como você programa!</p>
+      <p>O workshop aborda o IBM Bob no contexto do desenvolvimento guiado por inteligência artificial.</p>
     </div></details>
       </article>
-<article class="activity" id="mentorias-1300" data-room="mentorias" data-types="Mentoria" data-start="13:00" data-end="13:50" tabindex="-1">
+<article class="activity" id="mentorias-1300" data-room="mentorias" data-room-name="Sala de Mentorias" data-types="Mentoria" data-start="13:00" data-end="13:50" tabindex="-1">
         <div class="meta"><span>13:00 – 13:50</span><span>Sala de Mentorias</span></div>
         <span class="kind">Mentoria</span>
         <h4>Arquitetura Front-end na prática: construindo aplicações escaláveis e sustentáveis</h4>
@@ -184,7 +168,7 @@ A partir de conceitos fundamentais de arquitetura, serão explorados princípios
 O objetivo é apresentar uma visão prática e técnica sobre como tomar decisões arquiteturais conscientes, entendendo que uma boa arquitetura não significa adicionar complexidade, mas construir soluções adequadas às necessidades do projeto e preparadas para evoluir.</p>
     </div></details>
       </article></div></section>
-<section class="slot"><h3>14:00</h3><div class="sessions"><article class="activity" id="biblioteca-1400" data-room="biblioteca" data-types="Palestra" data-start="14:00" data-end="14:50" tabindex="-1">
+<section class="slot"><h3>14:00</h3><div class="sessions"><article class="activity" id="biblioteca-1400" data-room="biblioteca" data-room-name="Biblioteca" data-types="Palestra" data-start="14:00" data-end="14:50" tabindex="-1">
         <div class="meta"><span>14:00 – 14:50</span><span>Biblioteca</span></div>
         <span class="kind">Palestra</span>
         <h4>Você já fez pitch — só talvez não chame isso de pitch.</h4>
@@ -197,7 +181,7 @@ Sou formada em Relações Internacionais, mestre em Economia Política e atualme
       <p>Pitch não é algo exclusivo de startups, hackathons ou apresentações comerciais. No dia a dia, estamos constantemente apresentando ideias, defendendo projetos, propondo soluções e comunicando nossas competências. Nesta palestra, vamos explorar como estruturar um pitch, selecionar as informações mais relevantes, adaptar o discurso ao público e despertar interesse em pouco tempo. Afinal, não se trata de falar tudo, mas de saber o que vale a pena dizer para fazer o outro querer saber mais.</p>
     </div></details>
       </article>
-<article class="activity" id="palestras-1400" data-room="palestras" data-types="Palestra" data-start="14:00" data-end="14:50" tabindex="-1">
+<article class="activity" id="palestras-1400" data-room="palestras" data-room-name="Sala de Palestras" data-types="Palestra" data-start="14:00" data-end="14:50" tabindex="-1">
         <div class="meta"><span>14:00 – 14:50</span><span>Sala de Palestras</span></div>
         <span class="kind">Palestra</span>
         <h4>Server Sent Events: Seu código já faz tempo real, você só não sabia</h4>
@@ -211,7 +195,7 @@ Sou formada em Relações Internacionais, mestre em Economia Política e atualme
 Nesta palestra vamos conhecer o Server-Sent Events (SSE), um padrão HTTP que existe há mais de 15 anos, já vem pronto em todo navegador e funciona com o backend que você já tem. Vamos entender o protocolo (id, event, data, retry e Last-Event-ID), montar um endpoint do zero e encarar as armadilhas que aparecem quando isso vai pra produção: buffers que seguram a resposta, proxies que não deixam o stream passar, timeouts, clientes que já foram embora e conexões que prendem recursos do servidor. Tudo com demo ao vivo, em que a plateia entra no grupo pelo celular. Os exemplos usam PHP, mas os conceitos valem pra qualquer linguagem.</p>
     </div></details>
       </article>
-<article class="activity" id="mentorias-1400" data-room="mentorias" data-types="Mentoria/Ideathon" data-start="14:00" data-end="14:50" tabindex="-1">
+<article class="activity" id="mentorias-1400" data-room="mentorias" data-room-name="Sala de Mentorias" data-types="Mentoria/Ideathon" data-start="14:00" data-end="14:50" tabindex="-1">
         <div class="meta"><span>14:00 – 14:50</span><span>Sala de Mentorias</span></div>
         <span class="kind">Mentoria · Ideathon</span>
         <h4>Mentoria do Ideathon · WoHackers</h4>
@@ -222,12 +206,12 @@ Nesta palestra vamos conhecer o Server-Sent Events (SSE), um padrão HTTP que ex
       <p><a href="#mentorias-1400">Mentoria do Ideathon · WoHackers</a><br>14:00 – 14:50 · Sala de Mentorias</p>
     </div></details>
       </article></div></section>
-<section class="slot"><h3>14:50</h3><div class="sessions"><article class="activity" id="biblioteca-1450" data-room="biblioteca" data-types="Intervalo" data-start="14:50" data-end="15:10" tabindex="-1">
-        <div class="meta"><span>14:50 – 15:10</span><span>Biblioteca</span></div>
+<section class="slot"><h3>14:50</h3><div class="sessions"><article class="activity" id="geral-1450" data-room="" data-room-name="Intervalos gerais" data-types="Intervalo" data-start="14:50" data-end="15:10" tabindex="-1">
+        <div class="meta"><span>14:50 – 15:10</span></div>
         <span class="kind">Intervalo</span>
         <h4>Pausa para o café</h4>
       </article></div></section>
-<section class="slot"><h3>15:10</h3><div class="sessions"><article class="activity" id="biblioteca-1510" data-room="biblioteca" data-types="Palestra" data-start="15:10" data-end="16:00" tabindex="-1">
+<section class="slot"><h3>15:10</h3><div class="sessions"><article class="activity" id="biblioteca-1510" data-room="biblioteca" data-room-name="Biblioteca" data-types="Palestra" data-start="15:10" data-end="16:00" tabindex="-1">
         <div class="meta"><span>15:10 – 16:00</span><span>Biblioteca</span></div>
         <span class="kind">Palestra</span>
         <h4>O Loop de Reconciliação: Como o Kubernetes Garante o &quot;Estado Desejado&quot;</h4>
@@ -239,7 +223,7 @@ Nesta palestra vamos conhecer o Server-Sent Events (SSE), um padrão HTTP que ex
       <p>O Loop de Reconciliação é o motor central do Kubernetes responsável pelo modelo de infraestrutura declarativa e pela capacidade de autocura (self-healing). Em vez de receber ordens diretas e sequenciais (imperativas), o Kubernetes funciona com base no estado desejado.</p>
     </div></details>
       </article>
-<article class="activity" id="palestras-1510" data-room="palestras" data-types="Palestra" data-start="15:10" data-end="16:00" tabindex="-1">
+<article class="activity" id="palestras-1510" data-room="palestras" data-room-name="Sala de Palestras" data-types="Palestra" data-start="15:10" data-end="16:00" tabindex="-1">
         <div class="meta"><span>15:10 – 16:00</span><span>Sala de Palestras</span></div>
         <span class="kind">Palestra</span>
         <h4>Carreira &amp; LinkedIn: como se posicionar e ser lembrada</h4>
@@ -261,7 +245,7 @@ Nesta palestra, vamos conversar sobre carreira, posicionamento profissional, net
 Uma conversa prática para entender como pequenos ajustes na forma como você se apresenta podem mudar a maneira como o mercado percebe você e aumentar suas possibilidades de conexão e oportunidades.</p>
     </div></details>
       </article>
-<article class="activity" id="mentorias-1510" data-room="mentorias" data-types="Mentoria" data-start="15:10" data-end="16:00" tabindex="-1">
+<article class="activity" id="mentorias-1510" data-room="mentorias" data-room-name="Sala de Mentorias" data-types="Mentoria" data-start="15:10" data-end="16:00" tabindex="-1">
         <div class="meta"><span>15:10 – 16:00</span><span>Sala de Mentorias</span></div>
         <span class="kind">Mentoria</span>
         <h4>Carreira em tech não é linha reta (e tudo bem): e se eu quiser mudar de área?</h4>
@@ -273,12 +257,12 @@ Uma conversa prática para entender como pequenos ajustes na forma como você se
       <p>Na tecnologia, é comum ouvir que o ideal é escolher uma área cedo e seguir nela. Na prática, quase nunca trajetória é linear e assim como podemos transicionar de outras áreas, podemos fazer o mesmo nesse mundo vasto que é a área tech. Interesses podem mudar no mesmo passo que a própria tecnologia e isso não significa regredir ou voltar ao ponto inicial. Vamos falar um pouco sobre como descobrir maneiras de escolher novos caminhos sem ignorar a experiência que já temos?</p>
     </div></details>
       </article></div></section>
-<section class="slot"><h3>16:00</h3><div class="sessions"><article class="activity" id="biblioteca-1600" data-room="biblioteca" data-types="Ideathon" data-start="16:00" data-end="16:30" tabindex="-1">
+<section class="slot"><h3>16:00</h3><div class="sessions"><article class="activity" id="biblioteca-1600" data-room="biblioteca" data-room-name="Biblioteca" data-types="Ideathon" data-start="16:00" data-end="16:30" tabindex="-1">
         <div class="meta"><span>16:00 – 16:30</span><span>Biblioteca</span></div>
         <span class="kind">Ideathon</span>
         <h4>Apresentação do Ideathon e Premiações</h4>
       </article></div></section>
-<section class="slot"><h3>16:30</h3><div class="sessions"><article class="activity" id="biblioteca-1630" data-room="biblioteca" data-types="Encerramento" data-start="16:30" data-end="17:30" tabindex="-1">
+<section class="slot"><h3>16:30</h3><div class="sessions"><article class="activity" id="biblioteca-1630" data-room="biblioteca" data-room-name="Biblioteca" data-types="Encerramento" data-start="16:30" data-end="17:30" tabindex="-1">
         <div class="meta"><span>16:30 – 17:30</span><span>Biblioteca</span></div>
         <span class="kind">Encerramento</span>
         <h4>Sorteios e encerramento</h4>
@@ -322,9 +306,7 @@ Atua ativamente na comunidade tech como voluntária, palestrante e coordenadora 
       <a href="https://www.linkedin.com/in/damianacosta/">LinkedIn de Damiana Costa</a>
       <h3>Atividades no evento</h3>
       <p><a href="#biblioteca-1100">O Código Não é Mais o Seu Principal Problema</a><br>11:00 – 11:50 · Biblioteca</p>
-      <p>A IA já consegue gerar funções, testes e até aplicações inteiras. Mas será que isso significa que estamos construindo software melhor?
-
-Você pode mostrar situações como uma API que funciona, mas não escala; uma funcionalidade que resolve o problema errado; ou um código gerado por IA que ninguém entende.</p>
+      <p>A IA já consegue gerar funções, testes e até aplicações inteiras. Mas será que isso significa que estamos construindo software melhor?</p>
     </div></details>
       <details class="profile" id="perfil-daniele"><summary data-person="daniele" aria-label="Abrir detalhes de Daniele Cardoso">
         <img width="320" height="320" loading="lazy" src="assets/daniele.jpg" alt="Daniele Cardoso">
@@ -369,21 +351,7 @@ MBA em Data Science e Analytics pela USP/ESALQ e pós-graduada em Engenharia de 
       <a href="https://www.linkedin.com/in/omatheusmesmo/">LinkedIn de Matheus Oliveira</a>
       <h3>Atividades no evento</h3>
       <p><a href="#palestras-1300">IBM Bob: A Nova Era do Desenvolvimento Guiado por Inteligência Artificial</a><br>13:00 – 13:50 · Sala de Palestras</p>
-      <p>Atenção: O ecossistema de desenvolvimento de software mudou. Hoje, utilizar Inteligência Artificial não é mais um diferencial: é pré-requisito para quem quer se manter relevante.
-
-Se você quer entender como o IBM Bob atua como um parceiro estratégico na codificação, automação e resolução de problemas complexos, este workshop foi feito para você.
-
-Neste workshop prático, você vai aprender:
-
-Como integrar o IBM Bob no seu fluxo diário de trabalho para quadruplicar sua produtividade.
-
-Melhores práticas de prompting técnico e engenharia de contexto para obter código limpo e seguro.
-
-Estudo de caso real: do problema ao código funcional em minutos.
-
-Para quem é: Desenvolvedores, arquitetos de software e líderes técnicos que querem sair na frente e liderar a transformação tecnológica.
-
-Garanta sua vaga agora e transforme a forma como você programa!</p>
+      <p>O workshop aborda o IBM Bob no contexto do desenvolvimento guiado por inteligência artificial.</p>
     </div></details>
       <details class="profile" id="perfil-monica"><summary data-person="monica" aria-label="Abrir detalhes de Monica Craveiro">
         <img width="320" height="320" loading="lazy" src="assets/monica.jpg" alt="Monica Craveiro">
@@ -406,11 +374,11 @@ Sou formada em Relações Internacionais, mestre em Economia Política e atualme
       <p><a href="#biblioteca-1400">Você já fez pitch — só talvez não chame isso de pitch.</a><br>14:00 – 14:50 · Biblioteca</p>
       <p>Pitch não é algo exclusivo de startups, hackathons ou apresentações comerciais. No dia a dia, estamos constantemente apresentando ideias, defendendo projetos, propondo soluções e comunicando nossas competências. Nesta palestra, vamos explorar como estruturar um pitch, selecionar as informações mais relevantes, adaptar o discurso ao público e despertar interesse em pouco tempo. Afinal, não se trata de falar tudo, mas de saber o que vale a pena dizer para fazer o outro querer saber mais.</p>
     </div></details>
-      <details class="profile" id="perfil-nikolly"><summary data-person="nikolly" aria-label="Abrir detalhes de Nikolly Lourenço Amancio">
-        <img width="320" height="320" loading="lazy" src="assets/nikolly.jpg" alt="Nikolly Lourenço Amancio">
+      <details class="profile" id="perfil-nikolly"><summary data-person="nikolly" aria-label="Abrir detalhes de Nikolly Amancio">
+        <img width="320" height="320" loading="lazy" src="assets/nikolly.jpg" alt="Nikolly Amancio">
       </summary><div class="detail-body">
-      <p class="bio">Nikolly Amancio é  Cloud Solution Engineer na Oracle, com foco em Inteligência Artificial Generativa e soluções em nuvem na Oracle Cloud Infrastructure (OCI). Atua no desenvolvimento de assistentes de IA e sistemas que conectam dados, automação e modelos de linguagem, utilizando RAG e bancos de dados vetoriais. Possui certificações Oracle em Cloud, IA, Ciência de Dados e Vector Search. Compartilha conhecimento por meio de palestras e iniciativas educacionais, tornando conceitos de IA, cloud e dados mais acessíveis e conectados a aplicações reais.</p>
-      <a href="https://www.linkedin.com/in/nikolly-lourenco-amancio/">LinkedIn de Nikolly Lourenço Amancio</a>
+      <p class="bio">Nikolly Amancio é Cloud Solution Engineer na Oracle, com foco em Inteligência Artificial Generativa e soluções em nuvem na Oracle Cloud Infrastructure (OCI). Atua no desenvolvimento de assistentes de IA e sistemas que conectam dados, automação e modelos de linguagem, utilizando RAG e bancos de dados vetoriais. Possui certificações Oracle em Cloud, IA, Ciência de Dados e Vector Search. Compartilha conhecimento por meio de palestras e iniciativas educacionais, tornando conceitos de IA, cloud e dados mais acessíveis e conectados a aplicações reais.</p>
+      <a href="https://www.linkedin.com/in/nikolly-lourenco-amancio/">LinkedIn de Nikolly Amancio</a>
       <h3>Atividades no evento</h3>
       <p><a href="#palestras-1000">Do Prompt à Especificação: dominando SDD com Codex e Claude Code</a><br>10:00 – 10:50 · Sala de Palestras</p>
       <p>Você já pediu para uma inteligência artificial desenvolver alguma funcionalidade e recebeu algo completamente diferente do que imaginava?
@@ -490,5 +458,5 @@ Uma conversa prática para entender como pequenos ajustes na forma como você se
 <dt>Como chegar</dt><dd>Universidade Anhembi Morumbi · Unidade Mooca<br>Rua Dr. Almeida Lima, 1.134 · Mooca, São Paulo · <a href="https://www.google.com/maps/search/?api=1&amp;query=Universidade%20Anhembi%20Morumbi%20%C2%B7%20Unidade%20Mooca%2C%20Rua%20Dr.%20Almeida%20Lima%2C%201.134%20%C2%B7%20Mooca%2C%20S%C3%A3o%20Paulo">Abrir no mapa</a></dd>
 <dt>Alimentação</dt><dd>O evento oferece o café de boas-vindas e o café da tarde. O almoço é por conta de cada participante.</dd>
 <dt>Inscrições</dt><dd>Evento gratuito, com vagas limitadas e inscrição sujeita à aprovação. <a href="https://luma.com/devconvergeher">Solicitar inscrição no Luma</a></dd></dl></div></section></main>
-<footer><div class="wrap bar"><strong>DevConverge LATAM HER</strong><div class="actions"><a href="https://luma.com/devconvergeher">Inscrições no Luma</a><a href="https://www.linkedin.com/company/java-dev-converge-latam-europe/">LinkedIn do DevConverge</a></div></div></footer>
+<footer><div class="wrap bar"><strong>DevConverge LATAM HER</strong><div class="actions"><a href="https://luma.com/devconvergeher">Inscrições no Luma</a><a href="https://www.linkedin.com/company/java-dev-converge-latam-europe/">LinkedIn do DevConverge</a><a href="https://www.devconvergelatam.com/home">Site oficial do DevConverge LATAM</a></div></div></footer>
 </body></html>

@@ -21,7 +21,7 @@ export const speakers = {
   alaydes: person('Alaydes Morais', 'alaydesmorais', 'alaydes.jpg', "Regional Manager, Sales Engineer", "Alaydes Morais é uma nordestina apaixonada por tecnologia e comunidades, com mais de 15 anos de experiência em TI, construiu uma trajetória que combina liderança, inovação e profundidade técnica.\nAtualmente é Regional Manager de Enterprise Sales Engineers na Datadog, após liderar iniciativas estratégicas como Head of Data Center Exit and Cloud Estate Modernization e LAD Solution Advisor Leader em outra empresa.\nMestra e Doutoranda em Informática e Gestão do Conhecimento, pesquisa mineração de texto e imagens aplicadas a patentes, conectando academia e Inteligência Artificial ao mundo corporativo.\nAtua ativamente na comunidade tech como voluntária, palestrante e coordenadora de trilhas. É Community Manager do Datadog User Group Brasil e mentora em iniciativas que incentivam mais mulheres na tecnologia."),
   dalva: person('Dalva Gonçalves', 'dalva-mariana', 'dalva.jpg', "SRE Sênior", "Curiosa cosmopolita, fã de atlas e mãe de pet. SRE no Itaú, cuidando de sistemas críticos de cartão de crédito e mentora na Escola da Nuvem."),
   damiana: person('Damiana Costa', 'damianacosta', 'damiana.jpg', "Principal Engineer · Itaú Unibanco", "Engenheira de Software com mais de 20 anos de experiência em tecnologia, atuando como Principal Engineer, com foco em arquitetura de software, sistemas distribuídos e engenharia de plataformas. Mestra e doutoranda em Engenharia Elétrica e Computação, também é professora universitária e palestrante. Ao longo de sua trajetória, tem atuado na construção de soluções de alta criticidade, liderança técnica e evolução de práticas de engenharia, explorando atualmente os desafios e oportunidades da Inteligência Artificial aplicada ao desenvolvimento de software."),
-  nikolly: person('Nikolly Lourenço Amancio', 'nikolly-lourenco-amancio', 'nikolly.jpg', "Cloud Solution Engineer · Oracle", "Nikolly Amancio é  Cloud Solution Engineer na Oracle, com foco em Inteligência Artificial Generativa e soluções em nuvem na Oracle Cloud Infrastructure (OCI). Atua no desenvolvimento de assistentes de IA e sistemas que conectam dados, automação e modelos de linguagem, utilizando RAG e bancos de dados vetoriais. Possui certificações Oracle em Cloud, IA, Ciência de Dados e Vector Search. Compartilha conhecimento por meio de palestras e iniciativas educacionais, tornando conceitos de IA, cloud e dados mais acessíveis e conectados a aplicações reais."),
+  nikolly: person('Nikolly Amancio', 'nikolly-lourenco-amancio', 'nikolly.jpg', "Cloud Solution Engineer · Oracle", "Nikolly Amancio é Cloud Solution Engineer na Oracle, com foco em Inteligência Artificial Generativa e soluções em nuvem na Oracle Cloud Infrastructure (OCI). Atua no desenvolvimento de assistentes de IA e sistemas que conectam dados, automação e modelos de linguagem, utilizando RAG e bancos de dados vetoriais. Possui certificações Oracle em Cloud, IA, Ciência de Dados e Vector Search. Compartilha conhecimento por meio de palestras e iniciativas educacionais, tornando conceitos de IA, cloud e dados mais acessíveis e conectados a aplicações reais."),
   laura: person('Laura Rodrigues', 'laura-rfs', 'laura.jpg', "Profissional DevOps e arquiteta de sistemas", "Arquiteta de sistemas, Profissional DevOps e entusiasta do código com propósito."),
   matheus: person('Matheus Oliveira', 'omatheusmesmo', 'matheus.jpg', 'Senior Software Engineer', 'Contribui para projetos de código aberto no ecossistema Quarkus e ajuda profissionais Java a desenvolver aplicações nativas de nuvem.'),
   nakyta: person('Nakyta Lucca', 'nakyta-lucca', 'nakyta.jpg', "Gerente de Projetos", "Sou gestora com mais de 15 anos de experiência nas áreas de Finanças, Controladoria e Gestão, atuando na estruturação de processos, gestão de projetos, planejamento estratégico e transformação de negócios. Tenho experiência na condução de iniciativas de automação, digitalização e melhoria de processos, conectando estratégia, pessoas e resultados.\nSou formada em Relações Internacionais, mestre em Economia Política e atualmente aprofundo meus conhecimentos em Gestão de Produtos, Dados e Inteligência Artificial. Também atuo como voluntária e mentora em iniciativas de incentivo ao protagonismo feminino na tecnologia, como a WoHackers, apoiando mulheres no desenvolvimento de ideias e na participação em hackathons e ideathons."),
@@ -93,11 +93,11 @@ export const talks = {
             },
     "damiana":  {
                     "title":  "O Código Não é Mais o Seu Principal Problema",
-                    "summary":  "A IA já consegue gerar funções, testes e até aplicações inteiras. Mas será que isso significa que estamos construindo software melhor?\n\nVocê pode mostrar situações como uma API que funciona, mas não escala; uma funcionalidade que resolve o problema errado; ou um código gerado por IA que ninguém entende."
+                    "summary":  "A IA já consegue gerar funções, testes e até aplicações inteiras. Mas será que isso significa que estamos construindo software melhor?"
                 },
     "matheus":  {
                     "title":  "IBM Bob: A Nova Era do Desenvolvimento Guiado por Inteligência Artificial",
-                    "summary":  "Atenção: O ecossistema de desenvolvimento de software mudou. Hoje, utilizar Inteligência Artificial não é mais um diferencial: é pré-requisito para quem quer se manter relevante.\n\nSe você quer entender como o IBM Bob atua como um parceiro estratégico na codificação, automação e resolução de problemas complexos, este workshop foi feito para você.\n\nNeste workshop prático, você vai aprender:\n\nComo integrar o IBM Bob no seu fluxo diário de trabalho para quadruplicar sua produtividade.\n\nMelhores práticas de prompting técnico e engenharia de contexto para obter código limpo e seguro.\n\nEstudo de caso real: do problema ao código funcional em minutos.\n\nPara quem é: Desenvolvedores, arquitetos de software e líderes técnicos que querem sair na frente e liderar a transformação tecnológica.\n\nGaranta sua vaga agora e transforme a forma como você programa!"
+                    "summary":  "O workshop aborda o IBM Bob no contexto do desenvolvimento guiado por inteligência artificial."
                 },
     "daniele":  {
                     "title":  "Java em produção: o que acontece depois do deploy?",
@@ -125,7 +125,7 @@ function session(start, end, room, types, title, personId, note) {
   return {id: (room || 'geral') + '-' + start.replace(':',''), start, end, room, types: types.split('/'), title, personId, note};
 }
 export const activities = [
-  session('09:00','09:30','biblioteca','Recepção/Intervalo','Credenciamento e café de boas-vindas'),
+  session('09:00','09:30',null,'Recepção/Intervalo','Credenciamento e café de boas-vindas'),
   session('09:30','10:00','biblioteca','Abertura/Ideathon','Abertura e instruções para a dinâmica do Ideathon'),
   session('10:00','10:50','biblioteca','Palestra',null,'alaydes'),
   session('10:00','10:50','palestras','Palestra',null,'nikolly'),
@@ -136,12 +136,12 @@ export const activities = [
   session('11:00','11:50','mentorias','Mentoria',null,'bruna'),
   session('12:00','13:00',null,'Intervalo','Almoço'),
   session('13:00','13:50','biblioteca','Palestra',null,'daniele'),
-  session('13:00','13:50','palestras','Palestra',null,'matheus'),
+  session('13:00','13:50','palestras','Workshop',null,'matheus'),
   session('13:00','13:50','mentorias','Mentoria',null,'rosana'),
   session('14:00','14:50','biblioteca','Palestra',null,'nakyta'),
   session('14:00','14:50','palestras','Palestra',null,'monica'),
   session('14:00','14:50','mentorias','Mentoria/Ideathon','Mentoria do Ideathon · WoHackers','yuki'),
-  session('14:50','15:10','biblioteca','Intervalo','Pausa para o café'),
+  session('14:50','15:10',null,'Intervalo','Pausa para o café'),
   session('15:10','16:00','biblioteca','Palestra',null,'laura'),
   session('15:10','16:00','palestras','Palestra',null,'vivian'),
   session('15:10','16:00','mentorias','Mentoria',null,'fernanda'),

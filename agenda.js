@@ -1,8 +1,6 @@
 const agenda = document.querySelector('#programacao');
 const controls = document.querySelector('#controls');
 const slots = document.querySelector('#slots');
-const room = document.querySelector('#room');
-const activity = document.querySelector('#activity');
 const cards = [...slots.querySelectorAll('.activity')];
 const statusLine = document.querySelector('#status');
 const clock = new Intl.DateTimeFormat('en-GB', {
@@ -52,22 +50,13 @@ function showSchedule() {
   let count = 0;
   for (const card of cards) {
     const data = card.dataset;
-    if (room.value && data.room !== room.value) continue;
-    if (activity.value && !data.types.split('/').includes(activity.value)) continue;
-    const roomLabel = data.room ? room.querySelector('option[value="' + data.room + '"]').textContent : 'Intervalos gerais';
-    const label = byRoom ? roomLabel : data.start;
+    const label = byRoom ? data.roomName : data.start;
     if (!groups.has(label)) groups.set(label, makeGroup(label));
     groups.get(label).append(card);
     count++;
   }
-  statusLine.textContent = count === 0 ? 'Nenhuma atividade encontrada. Experimente limpar os filtros.'
+  statusLine.textContent = count === 0 ? 'Nenhuma atividade encontrada.'
     : count === 1 ? '1 atividade' : count + ' atividades';
-}
-
-function clearFilters() {
-  room.value = '';
-  activity.value = '';
-  showSchedule();
 }
 
 const dialog = document.querySelector('#person-dialog');
@@ -84,17 +73,21 @@ if (typeof dialog.showModal === 'function') {
       dialog.scrollTop = 0;
     });
   });
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
   dialog.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
     const id = link.hash.slice(1);
-    if (!document.getElementById(id)) clearFilters();
     dialog.close();
     document.getElementById(id)?.focus();
   });
 }
 controls.addEventListener('change', showSchedule);
-document.querySelector('#clear').addEventListener('click', clearFilters);
 controls.hidden = false;
 showSchedule();
 updateIndicators();

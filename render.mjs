@@ -12,8 +12,6 @@ function render(){
   const address = `${event.street} · ${event.district}, ${event.city}`;
   const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(event.venue + ', ' + address);
   const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-  const options = entries => entries.map(([id,label])=>`<option value="${escape(id)}">${escape(label)}</option>`).join('');
-  const types = [...new Set(activities.flatMap(a=>a.types))];
   function sessionTitle(a) {
     return a.title || talks[a.personId]?.title || a.types[0];
   }
@@ -32,7 +30,7 @@ function render(){
 
   function card(a) {
     const p = people[a.personId], org = organizations[a.organization];
-    return `<article class="activity" id="${a.id}" data-room="${a.room || ''}" data-types="${a.types.join('/')}" data-start="${a.start}" data-end="${a.end || ''}" tabindex="-1">
+    return `<article class="activity" id="${a.id}" data-room="${a.room || ''}" data-room-name="${escape(a.room ? rooms[a.room] : 'Intervalos gerais')}" data-types="${a.types.join('/')}" data-start="${a.start}" data-end="${a.end || ''}" tabindex="-1">
         <div class="meta"><span>${a.start}${a.end ? ' – '+a.end : ' · manhã'}</span>${a.room ? `<span>${rooms[a.room]}</span>` : ''}</div>
         <span class="kind">${a.types.join(' · ')}</span>
         <h4>${escape(sessionTitle(a))}</h4>
@@ -76,16 +74,16 @@ function render(){
 <header><div class="wrap bar"><a class="brand" href="#inicio">DevConverge <b>LATAM HER</b></a>
 <nav aria-label="Principal"><a href="#programacao">Programação</a><a href="#pessoas">Participantes</a><a href="#comunidades">Comunidades</a><a href="#informacoes">Informações gerais</a><a href="${event.registration}">Inscrições</a></nav></div></header>
 <main id="inicio">
-<section class="hero"><div class="wrap intro"><div class="hero-copy"><p class="eyebrow">${date} · ${event.city}</p>
+<section class="hero"><div class="wrap intro"><div class="hero-copy"><p class="eyebrow">${date} · ${formatTime(first.start)}–${formatTime(last.end)} · ${event.city}</p>
 <h1>DevConverge <span>LATAM HER</span></h1><p class="lead">${event.description}</p>
 <p>${event.venue}<br>${address}</p>
 <div class="actions"><a class="primary" href="#programacao">Ver programação</a><a href="${event.registration}">Inscreva-se no Luma</a></div>
 <small>Evento gratuito · Inscrições sujeitas à aprovação</small></div></div></section>
 <section id="programacao" class="section wrap" data-date="${event.date}" data-zone="${event.zone}">
 <p class="eyebrow">Sábado · ${date}</p><h2>Programação</h2>
-<form id="controls" hidden><fieldset><legend>Visualização</legend><label><input type="radio" name="view" value="time" checked> Por horário</label><label><input type="radio" name="view" value="room"> Por ambiente</label></fieldset>
-<div class="filters"><label for="room">Ambiente<select id="room"><option value="">Todos os ambientes</option>${options(Object.entries(rooms))}</select></label>
-<label for="activity">Tipo de atividade<select id="activity"><option value="">Todas as atividades</option>${options(types.map(t=>[t,t]))}</select></label><button type="button" id="clear">Limpar filtros</button></div></form>
+<form id="controls" hidden><fieldset class="view-switch" aria-label="Visualização">
+<label><input type="radio" name="view" value="time" checked><span>Por horário</span></label><label><input type="radio" name="view" value="room"><span>Por ambiente</span></label>
+</fieldset></form>
 <p id="status" role="status" aria-live="polite"></p>
 <div id="slots">${[...new Set(activities.map(a=>a.start))].map(start=>`<section class="slot"><h3>${start}</h3><div class="sessions">${activities.filter(a=>a.start===start).map(card).join('\n')}</div></section>`).join('\n')}</div></section>
 <section id="pessoas" class="tint"><div class="wrap section"><h2>Palestrantes e mentoras</h2>
@@ -98,7 +96,7 @@ ${directory()}</div></section>
 <dt>Como chegar</dt><dd>${event.venue}<br>${address} · <a href="${escape(map)}">Abrir no mapa</a></dd>
 <dt>Alimentação</dt><dd>O evento oferece o café de boas-vindas e o café da tarde. O almoço é por conta de cada participante.</dd>
 <dt>Inscrições</dt><dd>Evento gratuito, com vagas limitadas e inscrição sujeita à aprovação. <a href="${event.registration}">Solicitar inscrição no Luma</a></dd></dl></div></section></main>
-<footer><div class="wrap bar"><strong>${event.name}</strong><div class="actions"><a href="${event.registration}">Inscrições no Luma</a><a href="${event.linkedin}">LinkedIn do DevConverge</a></div></div></footer>
+<footer><div class="wrap bar"><strong>${event.name}</strong><div class="actions"><a href="${event.registration}">Inscrições no Luma</a><a href="${event.linkedin}">LinkedIn do DevConverge</a><a href="https://www.devconvergelatam.com/home">Site oficial do DevConverge LATAM</a></div></div></footer>
 </body></html>\n`;
 }
 
