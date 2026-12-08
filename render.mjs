@@ -1,6 +1,6 @@
 // Execute node render.mjs após editar event.mjs. A Netlify publica a raiz diretamente.
 import { writeFileSync } from 'node:fs';
-import { event, rooms, speakers, mentors, organizations, communities, supporters, activities, talks } from './event.mjs';
+import { event, rooms, speakers, mentors, organizers, organizations, communities, supporters, activities, talks } from './event.mjs';
 
 function render(){
 
@@ -54,12 +54,22 @@ function render(){
       </article>`;
   }
 
-  function directory() {
-    const ordered = Object.entries(people).sort(([,a],[,b]) => a.name.localeCompare(b.name, 'pt-BR'));
-    return `<div class="profiles">${ordered.map(([id,p]) => `
+  function profile(id, p, details) {
+    return `
       <details class="profile" id="perfil-${id}"><summary data-person="${id}" aria-label="Abrir detalhes de ${escape(p.name)}">
         <img width="320" height="320" loading="lazy" src="${p.photo}" alt="${escape(p.name)}">
-      </summary>${participantDetails(id)}</details>`).join('')}</div>`;
+      </summary>${details}</details>`;
+  }
+  function directory() {
+    const ordered = Object.entries(people).sort(([,a],[,b]) => a.name.localeCompare(b.name, 'pt-BR'));
+    return `<div class="profiles">${ordered.map(([id,p]) => profile(id, p, participantDetails(id))).join('')}</div>`;
+  }
+  function organizerDirectory() {
+    return organizers.map(p => {
+      const id = 'organizadora-' + p.name.toLowerCase().replaceAll(' ', '-');
+      const details = `<div class="detail-body"><p class="bio">${escape(p.bio)}</p><a href="${p.url}">LinkedIn de ${escape(p.name)}</a></div>`;
+      return profile(id, p, details);
+    }).join('\n');
   }
   function partners(ids) {
     return `<ul class="partners">${ids.map(id=>{
@@ -87,7 +97,7 @@ function render(){
 <a class="skip" href="#programacao">Ir para a programação</a>
 <header><div class="wrap bar"><a class="brand" href="#inicio">DevConverge <b>LATAM HER</b></a>
 <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-<nav id="primary-navigation" aria-label="Principal"><a href="#programacao">Programação</a><a href="#pessoas">Participantes</a><a href="#comunidades">Comunidades</a><a href="#informacoes">Informações gerais</a><a href="${event.registration}">Inscrições</a></nav></div></header>
+<nav id="primary-navigation" aria-label="Principal"><a href="#programacao">Programação</a><a href="#pessoas">Palestrantes e mentores</a><a href="#organizadoras">Organizadoras</a><a href="#comunidades">Comunidades</a><a href="#apoiadores">Apoiadores</a><a href="#informacoes">Informações gerais</a><a href="${event.registration}">Inscrições</a></nav></div></header>
 <main id="inicio">
 <section class="hero"><div class="wrap intro"><div class="hero-copy"><p class="eyebrow">${date} · ${formatTime(first.start)}–${formatTime(last.end)} · ${event.city}</p>
 <h1>DevConverge <span>LATAM HER</span></h1><p class="lead">${event.description}</p>
@@ -100,11 +110,12 @@ function render(){
 <label><input type="radio" name="view" value="time" checked><span>Por horário</span></label><label><input type="radio" name="view" value="room"><span>Por ambiente</span></label>
 </fieldset></form>
 <div id="slots">${[...new Set(activities.map(a=>a.start))].map(start=>`<section class="slot"><h3>${start}</h3><div class="sessions">${activities.filter(a=>a.start===start).map(card).join('\n')}</div></section>`).join('\n')}</div></section>
-<section id="pessoas" class="tint"><div class="wrap section"><h2>Palestrantes e mentoras</h2>
+<section id="pessoas" class="tint"><div class="wrap section"><h2>Palestrantes e mentores</h2>
 ${directory()}</div></section>
+<section id="organizadoras" class="wrap section"><h2>Organizadoras</h2><div class="profiles">${organizerDirectory()}</div></section>
 <dialog id="person-dialog" aria-labelledby="person-title"><form method="dialog"><button autofocus>Fechar</button></form><h2 id="person-title"></h2><div id="person-content"></div></dialog>
 <section id="comunidades" class="wrap section"><h2>Comunidades parceiras</h2>${partners(orderedCommunities)}</section>
-<section class="wrap section compact"><h2>Apoiadores</h2>${partners(orderedSupporters)}</section>
+<section id="apoiadores" class="wrap section compact"><h2>Apoiadores</h2>${partners(orderedSupporters)}</section>
 <section id="informacoes" class="tint"><div class="section wrap"><h2>Informações gerais</h2><dl>
 <dt>Data e credenciamento</dt><dd>${date}. O credenciamento começa às ${formatTime(first.start)}.</dd>
 <dt>Como chegar</dt><dd>${event.venue}<br>${address} · <a href="${escape(map)}">Abrir no mapa</a></dd>

@@ -15,7 +15,7 @@ export const rooms = {
 };
 
 function person(name, account, photo, professional = '', bio = '') {
-  return {name, url: 'https://www.linkedin.com/in/' + account + '/', photo: 'assets/' + photo, professional, bio};
+  return {name, url: 'https://www.linkedin.com/in/' + account + '/', photo: photo ? 'assets/' + photo : null, professional, bio};
 }
 export const speakers = {
   alaydes: person('Alaydes Morais', 'alaydesmorais', 'alaydes.jpg', "Regional Manager, Sales Engineer", "Alaydes Morais é uma nordestina apaixonada por tecnologia e comunidades, com mais de 15 anos de experiência em TI, construiu uma trajetória que combina liderança, inovação e profundidade técnica.\nAtualmente é Regional Manager de Enterprise Sales Engineers na Datadog, após liderar iniciativas estratégicas como Head of Data Center Exit and Cloud Estate Modernization e LAD Solution Advisor Leader em outra empresa.\nMestra e Doutoranda em Informática e Gestão do Conhecimento, pesquisa mineração de texto e imagens aplicadas a patentes, conectando academia e Inteligência Artificial ao mundo corporativo.\nAtua ativamente na comunidade tech como voluntária, palestrante e coordenadora de trilhas. É Community Manager do Datadog User Group Brasil e mentora em iniciativas que incentivam mais mulheres na tecnologia."),
@@ -36,6 +36,14 @@ export const mentors = {
   bruna: person('Bruna Nagai', 'brunagai', 'bruna.png', "Estagiária em Engenharia de IA", "Bruna Nagai atua hoje na área de Engenharia de Dados e Inteligência Artificial e é graduanda em Análise e Desenvolvimento de Sistemas. Antes de migrar para a tecnologia, construiu uma trajetória diversa como professora de piano, atendente de telemarketing e supervisora operacional financeiro. Apaixonada por comunidades tech, hackathons e diversidade na tecnologia, atua como mentora apoiando mulheres em início ou transição de carreira a estruturarem seus portfólios e narrativas para processos seletivos através da prática."),
   yuki: person('Yuki Tanaka', 'yt-yukitanaka', 'yuki.jpg', '', 'Integra a organização do DevConverge LATAM HER e conduz a mentoria do Ideathon pela WoHackers.')
 };
+
+export const organizers = [
+  person('Cilene Danta', 'cilenedanta', 'cilene-danta.jpg', '', 'Escreve sobre liderança em engenharia de software e compartilha conhecimento sobre carreira em tecnologia na comunidade Café em Código.'),
+  person('Jackeline Nascimento', 'jackelinenascimento', 'jackeline-nascimento.jpg', '', 'Engenheira de software backend e criadora do Leitura Dev. Trabalha com sistemas distribuídos e escreve sobre arquitetura de software e modernização de sistemas legados.'),
+  person('Joana Raquel', 'joana-raquel-de-castro-almeida', 'joana-raquel.jpg', '', 'Profissional de qualidade de software com experiência em testes de APIs, é líder na comunidade Mulheres na Tech. Criou o Meetup Tech SP para divulgar eventos e conectar a comunidade de tecnologia.'),
+  person('Monica Hillman', 'monicamhillman', 'monica-hillman.jpg', '', 'Palestrante em eventos de tecnologia, aproxima a HostGator de comunidades de desenvolvimento e compartilha aplicações práticas de inteligência artificial.'),
+  {...mentors.yuki, bio: 'Gestora de produtos, fundou a WoHackers para ampliar a participação de meninas e mulheres em hackathons e outras competições de tecnologia.'}
+];
 
 export const organizations = {
   connect: {name:'Connect Byte', logo:'connect-byte.png', url:'https://www.connect-byte.org/'},
