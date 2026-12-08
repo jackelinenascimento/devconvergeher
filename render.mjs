@@ -73,15 +73,14 @@ function render(){
 </head>
 <body>
 <a class="skip" href="#programacao">Ir para a programação</a>
-<header><div class="wrap bar"><a class="brand" href="#inicio">DevConverge <b>HER</b></a>
+<header><div class="wrap bar"><a class="brand" href="#inicio">DevConverge <b>LATAM HER</b></a>
 <nav aria-label="Principal"><a href="#programacao">Programação</a><a href="#pessoas">Participantes</a><a href="#comunidades">Comunidades</a><a href="#informacoes">Informações gerais</a><a href="${event.registration}">Inscrições</a></nav></div></header>
 <main id="inicio">
-<section class="hero"><div class="wrap intro"><div><p class="eyebrow">${date} · ${event.city}</p>
+<section class="hero"><div class="wrap intro"><div class="hero-copy"><p class="eyebrow">${date} · ${event.city}</p>
 <h1>DevConverge <span>LATAM HER</span></h1><p class="lead">${event.description}</p>
 <p>${event.venue}<br>${address}</p>
 <div class="actions"><a class="primary" href="#programacao">Ver programação</a><a href="${event.registration}">Inscreva-se no Luma</a></div>
-<small>Evento gratuito · Inscrições sujeitas à aprovação</small></div>
-<img class="banner" src="assets/banner.png" alt="Banner oficial do DevConverge LATAM HER com retratos das organizadoras" width="1080" height="1080"></div></section>
+<small>Evento gratuito · Inscrições sujeitas à aprovação</small></div></div></section>
 <section id="programacao" class="section wrap" data-date="${event.date}" data-zone="${event.zone}">
 <p class="eyebrow">Sábado · ${date}</p><h2>Programação</h2>
 <form id="controls" hidden><fieldset><legend>Visualização</legend><label><input type="radio" name="view" value="time" checked> Por horário</label><label><input type="radio" name="view" value="room"> Por ambiente</label></fieldset>
