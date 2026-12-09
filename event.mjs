@@ -34,7 +34,6 @@ export const mentors = {
   rosana: person('Rosana Emidio', 'rosanaemidio', 'rosana.jpg', "Engenheira de software pleno", "Desenvolvedora Front-end com 6 anos de experiência em desenvolvimento de aplicações web, atuando com tecnologias como React, Angular e React Native. Apaixonada por tecnologia e desenvolvimento de software, tenho foco na construção de interfaces intuitivas, acessíveis e escaláveis, sempre buscando aliar qualidade técnica, boas práticas e experiência do usuário. Valorizo a colaboração, o aprendizado contínuo e a troca de conhecimento, com interesse constante em arquitetura front-end e evolução profissional."),
   lia: person('Lia Lobo', 'lia-freitas', 'lia.jpg', "Analista de Software Pleno", "Desenvolvedora de Software Front-end no Itaú Unibanco, com experiência em empresas como Concrete (Accenture) e Magazine Luiza. Iniciei minha trajetória na tecnologia por meio de uma transição de carreira no final de 2019, impulsionada pela formação na Reprograma. Desde então, venho construindo minha carreira no desenvolvimento de software, unindo aprendizado contínuo, colaboração e paixão por tecnologia e inovação."),
   bruna: person('Bruna Nagai', 'brunagai', 'bruna.png', "Estagiária em Engenharia de IA", "Bruna Nagai atua hoje na área de Engenharia de Dados e Inteligência Artificial e é graduanda em Análise e Desenvolvimento de Sistemas. Antes de migrar para a tecnologia, construiu uma trajetória diversa como professora de piano, atendente de telemarketing e supervisora operacional financeiro. Apaixonada por comunidades tech, hackathons e diversidade na tecnologia, atua como mentora apoiando mulheres em início ou transição de carreira a estruturarem seus portfólios e narrativas para processos seletivos através da prática."),
-  yuki: person('Yuki Tanaka', 'yt-yukitanaka', 'yuki.jpg', '', 'Integra a organização do DevConverge LATAM HER e conduz a mentoria do Ideathon pela WoHackers.')
 };
 
 export const organizers = [
@@ -42,7 +41,7 @@ export const organizers = [
   person('Jackeline Nascimento', 'jackelinenascimento', 'jackeline-nascimento.jpg', '', 'Engenheira de software backend e criadora do Leitura Dev. Trabalha com sistemas distribuídos e escreve sobre arquitetura de software e modernização de sistemas legados.'),
   person('Joana Raquel', 'joana-raquel-de-castro-almeida', 'joana-raquel.jpg', '', 'Profissional de qualidade de software com experiência em testes de APIs, é líder na comunidade Mulheres na Tech. Criou o Meetup Tech SP para divulgar eventos e conectar a comunidade de tecnologia.'),
   person('Monica Hillman', 'monicamhillman', 'monica-hillman.jpg', '', 'Palestrante em eventos de tecnologia, aproxima a HostGator de comunidades de desenvolvimento e compartilha aplicações práticas de inteligência artificial.'),
-  {...mentors.yuki, bio: 'Gestora de produtos, fundou a WoHackers para ampliar a participação de meninas e mulheres em hackathons e outras competições de tecnologia.'}
+  person('Yuki Tanaka', 'yt-yukitanaka', 'yuki.jpg', '', 'Gestora de produtos, fundou a WoHackers para ampliar a participação de meninas e mulheres em hackathons e outras competições de tecnologia.')
 ];
 
 export const organizations = {
@@ -148,14 +147,14 @@ export const activities = [
   },
   session('11:00','11:50','biblioteca','Palestra',null,'damiana'),
   session('11:00','11:50','palestras','Palestra',null,'dalva'),
-  session('11:00','11:50','mentorias','Mentoria',null,'bruna'),
+  session('11:00','11:50','mentorias','Mentoria/Ideathon','Mentoria do Ideathon · WoHackers','bruna'),
   session('12:00','13:00',null,'Intervalo','Almoço'),
   session('13:00','13:50','biblioteca','Palestra',null,'daniele'),
   session('13:00','13:50','palestras','Workshop',null,'matheus'),
   session('13:00','13:50','mentorias','Mentoria',null,'rosana'),
   session('14:00','14:50','biblioteca','Palestra',null,'nakyta'),
   session('14:00','14:50','palestras','Palestra',null,'monica'),
-  session('14:00','14:50','mentorias','Mentoria/Ideathon','Mentoria do Ideathon · WoHackers','yuki'),
+  session('14:00','14:50','mentorias','Mentoria',null,'bruna'),
   session('14:50','15:10',null,'Intervalo','Pausa para o café'),
   session('15:10','16:00','biblioteca','Palestra',null,'laura'),
   session('15:10','16:00','palestras','Palestra',null,'vivian'),
