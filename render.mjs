@@ -30,15 +30,16 @@ function render(){
     return a.title || talks[a.personId]?.title || a.types[0];
   }
 
-  function participantDetails(id) {
+  function participantDetails(id, sessions = activities.filter(a => a.personId === id)) {
     const p = people[id];
-    const sessions = activities.filter(a => a.personId === id);
     return `<div class="detail-body">
       ${p.bio ? `<p class="bio">${escape(p.bio)}</p>` : ''}
       <a href="${p.url}">LinkedIn de ${escape(p.name)}</a>
       <h3>Atividades no evento</h3>
-      ${sessions.map(a => `<p><a href="#${a.id}">${escape(sessionTitle(a))}</a><br>${a.start} – ${a.end} · ${rooms[a.room]}</p>`).join('')}
-      ${talks[id]?.summary ? `<p>${escape(talks[id].summary)}</p>` : ''}
+      ${sessions.map(a => {
+        const summary = sessionTitle(a) === talks[id]?.title && talks[id]?.summary;
+        return `<p><a href="#${a.id}">${escape(sessionTitle(a))}</a><br>${a.start} – ${a.end} · ${rooms[a.room]}</p>${summary ? `<p>${escape(summary)}</p>` : ''}`;
+      }).join('')}
     </div>`;
   }
 
@@ -48,7 +49,7 @@ function render(){
         <div class="meta"><span>${a.start}${a.end ? ' – '+a.end : ' · manhã'}</span>${a.room ? `<span>${rooms[a.room]}</span>` : ''}</div>
         <span class="kind">${a.types.join(' · ')}</span>
         <h4>${escape(sessionTitle(a))}</h4>
-        ${p ? `<details class="session-details"><summary data-person="${a.personId}"><img src="${p.photo}" width="40" height="40" loading="lazy" alt="">${escape(p.name)}</summary>${participantDetails(a.personId)}</details>` : ''}
+        ${p ? `<details class="session-details"><summary data-person="${a.personId}"><img src="${p.photo}" width="40" height="40" loading="lazy" alt="">${escape(p.name)}</summary>${participantDetails(a.personId, [a])}</details>` : ''}
         ${a.note ? `<p>${escape(a.note)}</p>` : ''}
         ${org ? `<details class="session-details"><summary data-workshop aria-label="Abrir detalhes do workshop da ${escape(org.name)}"><img src="assets/logos/${org.logo}" width="40" height="40" loading="lazy" alt="">${escape(org.name)}</summary><div class="detail-body"><p>${formatTime(a.start)} às ${formatTime(a.end)} · ${escape(rooms[a.room])}</p>${(a.description || []).map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}<p>${a.capacity} participantes.</p><a href="${org.url}">Site da ${escape(org.name)}</a></div></details>` : ''}
       </article>`;

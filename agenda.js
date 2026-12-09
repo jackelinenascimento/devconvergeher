@@ -88,10 +88,10 @@ if (typeof dialog.showModal === 'function') {
     trigger.addEventListener('click', event => {
       event.preventDefault();
       const person = trigger.dataset.person;
-      const source = person ? document.getElementById('perfil-' + person) : trigger.closest('.activity');
+      const source = trigger.closest('details');
       document.querySelector('#person-title').textContent = person
-        ? source.querySelector('img').alt
-        : source.querySelector('h4').textContent;
+        ? trigger.textContent.trim() || trigger.querySelector('img').alt
+        : trigger.closest('.activity').querySelector('h4').textContent;
       const content = document.querySelector('#person-content');
       content.replaceChildren(source.querySelector('.detail-body').cloneNode(true));
       dialog.showModal();
